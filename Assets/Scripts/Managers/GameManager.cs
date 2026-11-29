@@ -48,7 +48,6 @@ public class GameManager : MonoBehaviour
         PlayerInputManager.instance.onPlayerJoined += OnPlayerJoined;
         PlayerInputManager.instance.onPlayerLeft += OnPlayerLeft;
     }
-
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneChange;
