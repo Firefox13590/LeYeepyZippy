@@ -18,9 +18,12 @@ public class PlayerControls : MonoBehaviour
     [Header("Visualisation des variables")]
     [SerializeField, ReadOnly]
     bool canMove = true;
+    [SerializeField, ReadOnly]
+    int playerIndex;
 
     Camera cam;
     Rigidbody rb;
+    PlayerInput pi;
     InputAction moveAction, lookAction, interactAction;
     Vector3 moveInput, lookInput;
     float interactInput;
@@ -29,14 +32,33 @@ public class PlayerControls : MonoBehaviour
 
     private void Awake()
     {
+        DontDestroyOnLoad(gameObject);
+
         cam = transform.GetChild(0).GetComponent<Camera>();
         rb = GetComponent<Rigidbody>();
+        pi = GetComponent<PlayerInput>();
 
         moveAction = InputSystem.actions.FindAction("Player/Move");
         lookAction = InputSystem.actions.FindAction("Player/Look");
         interactAction = InputSystem.actions.FindAction("Player/Interact");
 
-        //canMove = isHost;
+        playerIndex = pi.playerIndex;
+        Debug.Log(playerIndex);
+        Debug.Log(GetComponent<PlayerInput>().currentControlScheme);
+
+        cam.targetDisplay = playerIndex;
+    }
+    private void Start()
+    {
+        if (playerIndex == 0)
+        {
+            GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
+            isHost = true;
+        }
+        else
+        {
+            GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+        }
     }
     private void OnEnable()
     {
@@ -79,6 +101,7 @@ public class PlayerControls : MonoBehaviour
                 if (interObj.interaction == Interaction.BoutonPlateforme)
                 {
                     MarioParty.Instance.boutonHighlight = hit.collider.gameObject;
+                    //Debug.Log(MarioParty.Instance.boutonHighlight, this);
                 }
 
                 if (interactInput > .1f) interObj.Interact();
@@ -88,6 +111,7 @@ public class PlayerControls : MonoBehaviour
                 if (isHost)
                 {
                     MarioParty.Instance.boutonHighlight = null;
+                    //Debug.Log("no more highlight");
                 }
             }
         }
@@ -96,6 +120,7 @@ public class PlayerControls : MonoBehaviour
             if (isHost)
             {
                 MarioParty.Instance.boutonHighlight = null;
+                //Debug.Log("no more highlight");
             }
         }
     }
@@ -108,31 +133,8 @@ public class PlayerControls : MonoBehaviour
         if (collision.gameObject.CompareTag("Death"))
         {
             if (!isDead) OnPlayerDeath?.Invoke(gameObject);
-
             isDead = true;
-            canMove = false;
-
-            rb.constraints = RigidbodyConstraints.None;
-            cam.gameObject.SetActive(false);
-
-            Vector3 ragdollForce, ragdollTorque;
-            ragdollForce = new Vector3(
-                Random.Range(1f, 10f),
-                Random.Range(1f, 10f),
-                Random.Range(1f, 10f));
-            //Debug.Log(ragdollForce);
-            rb.AddForce(ragdollForce * mvtSpeed, ForceMode.Impulse);
-            //rb.AddForce(ragdollForce, ForceMode.Impulse);
-
-            ragdollTorque = new Vector3(
-                Random.Range(1f, 10f),
-                Random.Range(1f, 10f),
-                Random.Range(1f, 10f));
-            //Debug.Log(ragdollTorque);
-            rb.AddTorque(ragdollTorque * mvtSpeed, ForceMode.Impulse);
-            //rb.AddTorque(ragdollTorque);
-
-            Invoke(nameof(Death), 10f);
+            Death();
         }
     }
 
@@ -140,6 +142,8 @@ public class PlayerControls : MonoBehaviour
 
     void Death()
     {
-        Destroy(gameObject);
+        //Destroy(gameObject);
+        GeneralSpawner.Instance.SpawnObject(1, transform.position + new Vector3(0, 3));
+        GeneralSpawner.Instance.PlaceObject(gameObject, -1, true);
     }
 }

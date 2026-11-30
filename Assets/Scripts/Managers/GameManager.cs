@@ -34,6 +34,13 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    private void Start()
+    {
+        for (int i = 0; i < InputSystem.devices.Count; i++)
+        {
+            Debug.Log(InputSystem.devices[i].displayName);
+        }
+    }
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneChange;
@@ -57,8 +64,9 @@ public class GameManager : MonoBehaviour
 
         if (sceneType == SceneType.MarioParty)
         {
-            //GeneralSpawner.Instance.SpawnObject(0, new Vector3(12, 11.5f, 0));
-            //GeneralSpawner.Instance.SpawnObject(0, new Vector3(Random.Range(-3, 4), 3, Random.Range(-3, 4)));
+            GameObject host = GeneralSpawner.Instance.SpawnObject(0, new Vector3(12, 11.5f, 0));
+            host.GetComponent<PlayerControls>().isHost = true;
+            GeneralSpawner.Instance.SpawnObject(0, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
         }
 
         Players = GameObject.FindGameObjectsWithTag("Player").ToList();
@@ -72,7 +80,7 @@ public class GameManager : MonoBehaviour
             item.SetActive(false);
         }
 
-        //MinigameStart();
+        MinigameStart();
     }
 
     void OnSceneChange(Scene scene, LoadSceneMode _ = 0)
@@ -93,6 +101,8 @@ public class GameManager : MonoBehaviour
             case InputDeviceChange.Added:
             case InputDeviceChange.Reconnected:
                 Debug.Log($"Device connected: {device.displayName}");
+                Debug.Log(device.deviceId);
+                Debug.Log(device.layout);
                 break;
             case InputDeviceChange.Disconnected:
                 Debug.Log($"Device disconnected: {device.displayName}");
@@ -102,28 +112,30 @@ public class GameManager : MonoBehaviour
     void OnPlayerJoined(PlayerInput playerInput)
     {
         Debug.Log($"{playerInput} has joined");
+        Debug.Log(PlayerInput.all.Count);
         Debug.Log(playerInput.name);
         Debug.Log(playerInput.playerIndex);
         Debug.Log(playerInput.currentControlScheme);
-        Debug.Log(playerInput.actions);
-        foreach (var item in playerInput.actions)
-        {
-            Debug.Log(item);
-        }
-        Debug.Log(playerInput.actionEvents);
-        for (int i = 0; i < playerInput.actionEvents.Count; i++)
-        {
-            Debug.Log(playerInput.actionEvents[i]);
-        }
-        Debug.Log(playerInput.currentActionMap);
-        foreach (var item in playerInput.currentActionMap)
-        {
-            Debug.Log(item);
-        }
+        //Debug.Log(playerInput.actions);
+        //foreach (var item in playerInput.actions)
+        //{
+        //    Debug.Log(item);
+        //}
+        //Debug.Log(playerInput.actionEvents);
+        //for (int i = 0; i < playerInput.actionEvents.Count; i++)
+        //{
+        //    Debug.Log(playerInput.actionEvents[i]);
+        //}
+        //Debug.Log(playerInput.currentActionMap);
+        //foreach (var item in playerInput.currentActionMap)
+        //{
+        //    Debug.Log(item);
+        //}
         Debug.Log(playerInput.devices);
         for (int i = 0; i < playerInput.devices.Count; i++)
         {
             Debug.Log(playerInput.devices[i]);
+            Debug.Log(playerInput.devices[i].deviceId);
         }
 
         if (!minigameStarted) MinigameStart();
@@ -154,5 +166,12 @@ public class GameManager : MonoBehaviour
     {
         OnMinigameEnd?.Invoke();
         Invoke(nameof(ChangeScene), 5);
+    }
+
+    public void SwitchPlayer(GameObject player)
+    {
+        //Debug.Log(PlayerInputManager.instance.playerCount);
+        PlayerInput pi = player.GetComponent<PlayerInput>();
+        PlayerInputManager.instance.JoinPlayer(controlScheme: pi.currentControlScheme, pairWithDevices: pi.devices.ToArray());
     }
 }

@@ -21,19 +21,6 @@ public class GeneralSpawner : MonoBehaviour
         }
     }
 
-    //private void Start()
-    //{
-    //    if (spawnAreas.Length > 0)
-    //    {
-    //        Debug.Log(spawnAreas[0].GetComponent<MeshFilter>().mesh.vertexCount);
-    //        for (int i = 0; i < spawnAreas[0].GetComponent<MeshFilter>().mesh.vertexCount; i++)
-    //        {
-    //            Debug.Log(spawnAreas[0].GetComponent<MeshFilter>().mesh.vertices[i]);
-    //            Debug.Log(spawnAreas[0].transform.TransformPoint(spawnAreas[0].GetComponent<MeshFilter>().mesh.vertices[i]));
-    //        }
-    //    }
-    //}
-
 
 
     Vector3 SelectRandomMeshVertex(GameObject obj)
@@ -114,4 +101,50 @@ public class GeneralSpawner : MonoBehaviour
         SpawnObject(indexObject, indexArea, new Vector3(), null, spawnEachObject, spawnOnEachArea, spawnRandomObject, spawnOnRandomArea, false);
     public GameObject SpawnObject(int indexObject, int indexArea, Transform parent, bool spawnEachObject, bool spawnOnEachArea, bool spawnRandomObject, bool spawnOnRandomArea) =>
         SpawnObject(indexObject, indexArea, new Vector3(), parent, spawnEachObject, spawnOnEachArea, spawnRandomObject, spawnOnRandomArea, false);
+
+
+    public void PlaceObject(GameObject gameObject, int indexArea, Vector3 position)
+    {
+        if (indexArea == -1)
+        {
+            gameObject.transform.position = position;
+        }
+        else
+        {
+            gameObject.transform.position = SelectRandomMeshVertex(spawnAreas[indexArea]);
+        }
+    }
+    public void PlaceObject(GameObject gameObject, int indexArea, bool isRandom = false)
+    {
+        PlaceObject(gameObject, (isRandom) ? Random.Range(0, spawnAreas.Length) : indexArea, new Vector3());
+    }
+    public void PlaceObject(GameObject[] gameObjects, int indexArea)
+    {
+        for (int i = 0; i < gameObjects.Length; i++)
+        {
+            PlaceObject(gameObjects[i], indexArea, new Vector3());
+        }
+    }
+    public void PlaceObject(GameObject gameObject, int[] indexAreas)
+    {
+        for (int i = 0; i < indexAreas.Length; i++)
+        {
+            PlaceObject(gameObject, indexAreas[i], new Vector3());
+        }
+    }
+    public void PlaceObject(GameObject gameObject, Vector3 position) => PlaceObject(gameObject, -1, position);
+    public void PlaceObject(GameObject[] gameObjects, Vector3 position)
+    {
+        for (int i = 0; i < gameObjects.Length; i++)
+        {
+            PlaceObject(gameObjects[i], -1, position);
+        }
+    }
+    public void PlaceObject(GameObject gameObject, Vector3[] positions)
+    {
+        for (int i = 0; i < positions.Length; i++)
+        {
+            PlaceObject(gameObject, -1, positions[i]);
+        }
+    }
 }
