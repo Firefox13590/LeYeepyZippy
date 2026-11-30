@@ -64,8 +64,9 @@ public class GameManager : MonoBehaviour
 
         if (sceneType == SceneType.MarioParty)
         {
-            //GeneralSpawner.Instance.SpawnObject(0, new Vector3(12, 11.5f, 0));
-            //GeneralSpawner.Instance.SpawnObject(0, new Vector3(Random.Range(-3, 4), 3, Random.Range(-3, 4)));
+            GameObject host = GeneralSpawner.Instance.SpawnObject(0, new Vector3(12, 11.5f, 0));
+            host.GetComponent<PlayerControls>().isHost = true;
+            GeneralSpawner.Instance.SpawnObject(0, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
         }
 
         Players = GameObject.FindGameObjectsWithTag("Player").ToList();
@@ -79,7 +80,7 @@ public class GameManager : MonoBehaviour
             item.SetActive(false);
         }
 
-        //MinigameStart();
+        MinigameStart();
     }
 
     void OnSceneChange(Scene scene, LoadSceneMode _ = 0)
@@ -134,6 +135,7 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < playerInput.devices.Count; i++)
         {
             Debug.Log(playerInput.devices[i]);
+            Debug.Log(playerInput.devices[i].deviceId);
         }
 
         if (!minigameStarted) MinigameStart();
@@ -168,7 +170,8 @@ public class GameManager : MonoBehaviour
 
     public void SwitchPlayer(GameObject player)
     {
+        //Debug.Log(PlayerInputManager.instance.playerCount);
         PlayerInput pi = player.GetComponent<PlayerInput>();
-        PlayerInputManager.instance.JoinPlayer(pi.playerIndex, controlScheme: pi.currentControlScheme, pairWithDevices: pi.devices.ToArray());
+        PlayerInputManager.instance.JoinPlayer(controlScheme: pi.currentControlScheme, pairWithDevices: pi.devices.ToArray());
     }
 }

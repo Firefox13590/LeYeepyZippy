@@ -158,12 +158,15 @@ public class MarioParty : MonoBehaviour
             }
         }
 
+        //Debug.Log(boutonHighlight, this);
         for (int i = 0; i < boutonsSelectionPlateformes.Length; i++)
         {
             boutonsSelectionPlateformes[i].transform.GetChild(2).GetChild(0).gameObject.layer = 0;
             if (boutonsSelectionPlateformes[i] == boutonHighlight)
             {
+                //Debug.Log(boutonHighlight);
                 boutonsSelectionPlateformes[i].transform.GetChild(2).GetChild(0).gameObject.layer = 10;
+                //Debug.Log(boutonsSelectionPlateformes[i].transform.GetChild(2).GetChild(0).gameObject.layer);
             }
         }
     }
@@ -195,7 +198,7 @@ public class MarioParty : MonoBehaviour
 
     void AddSpectator(GameObject _)
     {
-        GeneralSpawner.Instance.SpawnObject(0, false, false, false, true);
+        //GeneralSpawner.Instance.SpawnObject(0, false, false, false, true);
         //GameManager.Instance.SwitchPlayer(_);
     }
 }
