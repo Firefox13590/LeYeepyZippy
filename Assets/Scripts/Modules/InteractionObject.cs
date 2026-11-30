@@ -12,6 +12,6 @@ public class InteractionObject : MonoBehaviour
 
     public void Interact()
     {
-        OnInteract.Invoke(interaction);
+        OnInteract?.Invoke(interaction);
     }
 }
