@@ -6,6 +6,36 @@ TagManager:
   tags:
   - trigger
   - destroy
+  - QDSUISection
+  - QDSUIAccentColor
+  - QDSUISecondaryButton
+  - QDSUIPrimaryButton
+  - QDSUITextSecondaryInvertedColor
+  - QDSUITextInvertedColor
+  - QDSUIToggleButton
+  - QDSUIIcon
+  - QDSUITextSecondaryColor
+  - QDSUIDestructiveButton
+  - QDSUISharedThemeColor
+  - QDSUIBorderlessButton
+  - QDSUIToggleBorderlessButton
+  - QDSUIBackplateGradient
+  - QDSUITooltip
+  - QDSUIBackplate
+  - QDSUIToggleSwitch
+  - PassThroughButton
+  - PassThrough
+  - Locomotion
+  - LocoButton
+  - LocoText
+  - QDSUILineDrawing
+  - QDSUITextInputField
+  - SamplesInfoPanel
+  - QDSUIToggleCheckboxRadio
+  - QDSUIToggleThumbnail
+  - Anchor
+  - Death
+  - MinigameBehaviour
   layers:
   - Default
   - TransparentFX
@@ -13,11 +43,11 @@ TagManager:
   - 
   - Water
   - UI
+  - PasDansLaVIsion
   - 
   - 
   - 
-  - 
-  - 
+  - Outline
   - 
   - 
   - 
