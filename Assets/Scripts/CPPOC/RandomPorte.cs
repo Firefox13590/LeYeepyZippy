@@ -3,6 +3,7 @@ using TMPro;
 using Unity.Multiplayer.Center.Common;
 using UnityEngine;
 using UnityEngine.UI;
+using static System.Net.Mime.MediaTypeNames;
 
 public class RandomPorte : MonoBehaviour
 {
@@ -12,6 +13,10 @@ public class RandomPorte : MonoBehaviour
     public TMP_Text rep2;
 
     public GameObject GAquestions;
+    public static int questionPosition = 0;
+
+    public int compteur = 0;
+
 
     Question[] questions;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -21,7 +26,7 @@ public class RandomPorte : MonoBehaviour
         rep1 = GetComponent<TMP_Text>();
         rep2 = GetComponent<TMP_Text>();
 
-        questions = new Question[10]
+        questions = new Question[9]
         {
             new Question("Pourquoi Mario est cool?", new string[] {"Il est rouge", "Il est vert"}, 0),
             new Question("Qui est Steve?", new string[] {"The guy from Fortnite", "Le gars de Minecraft"}, 0),
@@ -32,7 +37,6 @@ public class RandomPorte : MonoBehaviour
             new Question("Quelle est la capitale du Canada?", new string[] {"Québéec", "Ottawa"}, 1),
             new Question("Quand était les Olympiques de Montréal?", new string[] {"1969", "1967"}, 1),
             new Question("Le nom de la plateforme la plus populaire de streaming?", new string[] {"Twitch", "Bilibili"}, 0),
-            new Question("Pourquoi Mario est cool", new string[] {"Il est rouge", "Il est vert"}, 0)
         };
     }
 
@@ -42,7 +46,7 @@ public class RandomPorte : MonoBehaviour
         //Invoke("spawnPorte", 1f);
     }
 
-    
+
 
     void question1()
     {
@@ -57,9 +61,15 @@ public class RandomPorte : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("trigger"))
+        if (other.gameObject.CompareTag("trigger") && compteur <5)
         {
-            Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+            GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+            port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[questionPosition].question;
+            port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[questionPosition].reponses[0];
+            port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[questionPosition].reponses[1];
+            compteur++;
         }
     }
+
+
 }
