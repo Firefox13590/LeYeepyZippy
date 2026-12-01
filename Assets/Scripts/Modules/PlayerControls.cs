@@ -38,19 +38,30 @@ public class PlayerControls : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         pi = GetComponent<PlayerInput>();
 
-        moveAction = InputSystem.actions.FindAction("Player/Move");
-        lookAction = InputSystem.actions.FindAction("Player/Look");
-        interactAction = InputSystem.actions.FindAction("Player/Interact");
-
-        playerIndex = pi.playerIndex;
-        Debug.Log(playerIndex);
+        Debug.Log(pi.playerIndex);
         Debug.Log(GetComponent<PlayerInput>().currentControlScheme);
 
         cam.targetDisplay = playerIndex;
     }
     private void Start()
     {
-        if (playerIndex == 0)
+        //moveAction = InputSystem.actions.FindAction("Player/Move");
+        //lookAction = InputSystem.actions.FindAction("Player/Look");
+        //interactAction = InputSystem.actions.FindAction("Player/Interact");
+        moveAction = pi.actions.FindAction("Player/Move");
+        lookAction = pi.actions.FindAction("Player/Look");
+        interactAction = pi.actions.FindAction("Player/Interact");
+        //if (playerIndex == 0)
+        //{
+        //    GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
+        //    isHost = true;
+        //}
+        //else
+        //{
+        //    GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+        //}
+
+        if (pi.currentControlScheme == "Keyboard&Mouse")
         {
             GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
             isHost = true;

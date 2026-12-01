@@ -33,6 +33,8 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        //InputSystem.actions.FindAction("UI").Disable();
     }
     private void Start()
     {
@@ -64,9 +66,9 @@ public class GameManager : MonoBehaviour
 
         if (sceneType == SceneType.MarioParty)
         {
-            GameObject host = GeneralSpawner.Instance.SpawnObject(0, new Vector3(12, 11.5f, 0));
-            host.GetComponent<PlayerControls>().isHost = true;
-            GeneralSpawner.Instance.SpawnObject(0, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+            //GameObject host = GeneralSpawner.Instance.SpawnObject(0, new Vector3(12, 11.5f, 0));
+            //host.GetComponent<PlayerControls>().isHost = true;
+            //GeneralSpawner.Instance.SpawnObject(0, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
         }
 
         Players = GameObject.FindGameObjectsWithTag("Player").ToList();
