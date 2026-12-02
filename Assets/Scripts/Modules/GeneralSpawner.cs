@@ -6,8 +6,15 @@ public class GeneralSpawner : MonoBehaviour
 {
     public static GeneralSpawner Instance;
 
-    [SerializeField] GameObject[] spawnObjects;
-    [SerializeField] GameObject[] spawnAreas;
+    [SerializeField]
+    GameObject[]
+        spawnObjects,
+        spawnAreas;
+
+    public GameObject
+        spawnHost,
+        spawnPlayers;
+
 
     void Awake()
     {
@@ -147,4 +154,5 @@ public class GeneralSpawner : MonoBehaviour
             PlaceObject(gameObject, -1, positions[i]);
         }
     }
+    public void PlaceObject(GameObject gameObject, GameObject spawnObject) => PlaceObject(gameObject, -1, SelectRandomMeshVertex(spawnObject));
 }

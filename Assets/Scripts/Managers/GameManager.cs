@@ -36,13 +36,13 @@ public class GameManager : MonoBehaviour
 
         //InputSystem.actions.FindAction("UI").Disable();
     }
-    private void Start()
-    {
-        for (int i = 0; i < InputSystem.devices.Count; i++)
-        {
-            Debug.Log(InputSystem.devices[i].displayName);
-        }
-    }
+    //private void Start()
+    //{
+    //    for (int i = 0; i < InputSystem.devices.Count; i++)
+    //    {
+    //        Debug.Log(InputSystem.devices[i].displayName);
+    //    }
+    //}
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneChange;
@@ -134,17 +134,17 @@ public class GameManager : MonoBehaviour
         //{
         //    Debug.Log(item);
         //}
-        Debug.Log(playerInput.devices);
+        //Debug.Log(playerInput.devices);
         for (int i = 0; i < playerInput.devices.Count; i++)
         {
             Debug.Log(playerInput.devices[i]);
             Debug.Log(playerInput.devices[i].deviceId);
         }
 
-        if (playerInput.currentControlScheme == "Keyboard&Mouse")
-            GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(12, 11.5f, 0));
-        else
-            GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+        //if (playerInput.currentControlScheme == "Keyboard&Mouse")
+        //    GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(12, 11.5f, 0));
+        //else
+        //    GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
 
 
         if (!minigameStarted) MinigameStart();

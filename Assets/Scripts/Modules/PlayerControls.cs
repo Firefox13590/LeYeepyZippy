@@ -40,10 +40,8 @@ public class PlayerControls : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         pi = GetComponent<PlayerInput>();
 
-        Debug.Log(pi.playerIndex);
-        Debug.Log(GetComponent<PlayerInput>().currentControlScheme);
-
-        //cam.targetDisplay = playerIndex;
+        //Debug.Log(pi.playerIndex);
+        //Debug.Log(GetComponent<PlayerInput>().currentControlScheme);
     }
     private void Start()
     {
@@ -66,19 +64,22 @@ public class PlayerControls : MonoBehaviour
         if (pi.currentControlScheme == "Keyboard&Mouse")
         {
             //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
+            GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
             isHost = true;
             cam.targetDisplay = 2;
-            if (transform.childCount > 1) Destroy(transform.GetChild(1).gameObject);
+            if (transform.childCount > 1) transform.GetChild(1).gameObject.SetActive(false);
         }
         else
         {
             //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+            GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnPlayers);
             if (transform.childCount > 1)
             {
                 cam = transform.GetChild(1).GetComponent<XROrigin>().Camera;
-                Destroy(transform.GetChild(0).gameObject);
+                transform.GetChild(0).gameObject.SetActive(false);
             }
         }
+        //cam.targetDisplay = playerIndex;
     }
     private void OnEnable()
     {
