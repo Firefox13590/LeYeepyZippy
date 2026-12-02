@@ -14,6 +14,7 @@ public class RandomPorte : MonoBehaviour
 
     public GameObject GAquestions;
     public static int questionPosition = 0;
+    public int[] nombreQuestion;
 
     public int compteur = 0;
 
@@ -70,6 +71,27 @@ public class RandomPorte : MonoBehaviour
             compteur++;
         }
     }
+
+    void choisQuestionMario()
+    {
+        questionPosition = 0;
+        Debug.Log(questionPosition);
+        Debug.Log("Mario");
+    }
+
+    void choisQuestionSteve()
+    {
+        questionPosition = 1;
+        Debug.Log(questionPosition);
+        Debug.Log("Steve");
+    }
+    void choisQuestionSpider()
+    {
+        questionPosition = 2;
+        Debug.Log(questionPosition);
+        Debug.Log("Spider");
+    }
+
 
 
 }
