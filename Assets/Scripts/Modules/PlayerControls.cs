@@ -1,9 +1,11 @@
 using Data;
 using NaughtyAttributes;
 using System;
+using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
+using ReadOnlyAttribute = NaughtyAttributes.ReadOnlyAttribute;
 
 public class PlayerControls : MonoBehaviour
 {
@@ -41,7 +43,7 @@ public class PlayerControls : MonoBehaviour
         Debug.Log(pi.playerIndex);
         Debug.Log(GetComponent<PlayerInput>().currentControlScheme);
 
-        cam.targetDisplay = playerIndex;
+        //cam.targetDisplay = playerIndex;
     }
     private void Start()
     {
@@ -63,12 +65,19 @@ public class PlayerControls : MonoBehaviour
 
         if (pi.currentControlScheme == "Keyboard&Mouse")
         {
-            GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
+            //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
             isHost = true;
+            cam.targetDisplay = 2;
+            if (transform.childCount > 1) Destroy(transform.GetChild(1).gameObject);
         }
         else
         {
-            GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+            //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+            if (transform.childCount > 1)
+            {
+                cam = transform.GetChild(1).GetComponent<XROrigin>().Camera;
+                Destroy(transform.GetChild(0).gameObject);
+            }
         }
     }
     private void OnEnable()

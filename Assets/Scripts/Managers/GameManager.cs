@@ -63,6 +63,7 @@ public class GameManager : MonoBehaviour
     private void Init()
     {
         Cursor.lockState = CursorLockMode.Locked;
+        minigameStarted = false;
 
         if (sceneType == SceneType.MarioParty)
         {
@@ -139,6 +140,12 @@ public class GameManager : MonoBehaviour
             Debug.Log(playerInput.devices[i]);
             Debug.Log(playerInput.devices[i].deviceId);
         }
+
+        if (playerInput.currentControlScheme == "Keyboard&Mouse")
+            GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(12, 11.5f, 0));
+        else
+            GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+
 
         if (!minigameStarted) MinigameStart();
     }
