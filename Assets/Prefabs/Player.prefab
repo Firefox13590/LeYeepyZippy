@@ -134,7 +134,7 @@ MonoBehaviour:
   mvtSpeed: 5
   rotSpeed: 0.1
   interactRange: 3
-  debugMode: 0
+  debugMode: 1
   canMove: 1
   playerIndex: 0
 --- !u!54 &-4594955404279932291
