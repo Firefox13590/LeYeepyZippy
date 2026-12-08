@@ -1,6 +1,7 @@
 using Data;
 using TMPro;
 using Unity.Multiplayer.Center.Common;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
 using static System.Net.Mime.MediaTypeNames;
@@ -72,26 +73,103 @@ public class RandomPorte : MonoBehaviour
         }
     }
 
-    void choisQuestionMario()
+    public void choisQuestionMario()
     {
         questionPosition = 0;
         Debug.Log(questionPosition);
         Debug.Log("Mario");
+        GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+        port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[0].question;
+        port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[0].reponses[0];
+        port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[0].reponses[1];
     }
 
-    void choisQuestionSteve()
+    public void choisQuestionSteve()
     {
         questionPosition = 1;
         Debug.Log(questionPosition);
         Debug.Log("Steve");
+        GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+        port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[1].question;
+        port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[1].reponses[0];
+        port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[1].reponses[1];
     }
-    void choisQuestionSpider()
+    public void choisQuestionSpider()
     {
         questionPosition = 2;
         Debug.Log(questionPosition);
         Debug.Log("Spider");
+        GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+        port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[2].question;
+        port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[2].reponses[0];
+        port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[2].reponses[1];
     }
 
+    public void choixQuestionMontagne()
+    {
+        questionPosition = 3;
+        Debug.Log(questionPosition);
+        Debug.Log("Spider");
+        GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+        port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[3].question;
+        port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[3].reponses[0];
+        port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[3].reponses[1];
+    }
+
+    public void choixQuestionPlanete()
+    {
+        questionPosition = 4;
+        Debug.Log(questionPosition);
+        Debug.Log("Spider");
+        GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+        port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[4].question;
+        port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[4].reponses[0];
+        port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[4].reponses[1];
+    }
+
+    public void choixQuestionOcean()
+    {
+        questionPosition = 5;
+        Debug.Log(questionPosition);
+        Debug.Log("Spider");
+        GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+        port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[5].question;
+        port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[5].reponses[0];
+        port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[5].reponses[1];
+    }
+
+    public void choixQuestionCapitale()
+    {
+        questionPosition = 6;
+        Debug.Log(questionPosition);
+        Debug.Log("Spider");
+        GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+        port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[6].question;
+        port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[6].reponses[0];
+        port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[6].reponses[1];
+    }
+
+    public void choixQuestionOlympique()
+    {
+        questionPosition = 7;
+        Debug.Log(questionPosition);
+        Debug.Log("Spider");
+        GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+        port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[7].question;
+        port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[7].reponses[0];
+        port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[7].reponses[1];
+    }
+
+    public void choixQuestionPlateforme()
+    {
+        questionPosition = 8;
+        Debug.Log(questionPosition);
+        Debug.Log("Spider");
+        GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+        port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[8].question;
+        port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[8].reponses[0];
+        port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[8].reponses[1];
+    }
 
 
 }
