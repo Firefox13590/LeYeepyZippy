@@ -6,8 +6,9 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
-using Random = UnityEngine.Random;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.InputSystem.Utilities;
+using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviour
 {
@@ -21,7 +22,8 @@ public class GameManager : MonoBehaviour
     public List<GameObject> MinigameBehaviours { get; private set; }
 
     bool
-        minigameStarted = false;
+        minigameStarted = false,
+        canInputKeys = false;
     Camera cameraCanvas;
 
     private void Awake()
@@ -38,13 +40,6 @@ public class GameManager : MonoBehaviour
 
         //InputSystem.actions.FindAction("UI").Disable();
     }
-    //private void Start()
-    //{
-    //    for (int i = 0; i < InputSystem.devices.Count; i++)
-    //    {
-    //        Debug.Log(InputSystem.devices[i].displayName);
-    //    }
-    //}
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneChange;
@@ -59,6 +54,41 @@ public class GameManager : MonoBehaviour
         PlayerInputManager.instance.onPlayerJoined -= OnPlayerJoined;
         PlayerInputManager.instance.onPlayerLeft -= OnPlayerLeft;
     }
+    private void Update()
+    {
+        if (canInputKeys && Keyboard.current != null && Keyboard.current.ctrlKey.isPressed)
+        {
+            bool isNumeric = canInputKeys = false;
+            int numericValue = -1;
+
+            InputSystem.onAnyButtonPress.CallOnce((key) =>
+            {
+                //Debug.Log($"{key} was pressed");
+                //Debug.Log(key.name);
+                //Debug.Log(key.displayName);
+                //Debug.Log(key.name.Any(char.IsDigit));
+                key.name.Any((c) =>
+                {
+                    if (char.IsDigit(c))
+                    {
+                        isNumeric = true;
+                        numericValue = (int)char.GetNumericValue(c);
+                        //Debug.Log(isNumeric);
+                        //Debug.Log(numericValue);
+                        //Debug.Log(Enum.IsDefined(typeof(SceneType), numericValue));
+
+                        if (numericValue >= 0 && Enum.IsDefined(typeof(SceneType), numericValue))
+                        {
+                            ChangeScene(numericValue);
+                        }
+                        return true;
+                    }
+                    return false;
+                });
+            });
+        }
+        if (canInputKeys && Keyboard.current != null && Keyboard.current.ctrlKey.wasReleasedThisFrame) canInputKeys = true;
+    }
 
 
 
@@ -66,6 +96,7 @@ public class GameManager : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.Locked;
         minigameStarted = false;
+        canInputKeys = false;
 
         if (sceneType == SceneType.MarioParty)
         {
@@ -88,6 +119,7 @@ public class GameManager : MonoBehaviour
         }
 
         ReplacePlayers();
+        Invoke(nameof(AllowKeyInputs), 1f);
         if (!new SceneType[] { SceneType.Lobby }.Contains(sceneType))
             MinigameStart();
     }
@@ -178,6 +210,7 @@ public class GameManager : MonoBehaviour
     public void MinigameStart()
     {
         OnMinigameStart?.Invoke();
+        canInputKeys = true;
         foreach (var item in MinigameBehaviours)
         {
             item.SetActive(true);
@@ -208,4 +241,6 @@ public class GameManager : MonoBehaviour
                 GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnPlayers);
         }
     }
+
+    void AllowKeyInputs() => canInputKeys = true;
 }
