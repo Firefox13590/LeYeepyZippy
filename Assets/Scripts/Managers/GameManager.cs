@@ -14,14 +14,14 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
     public static Action OnMinigameStart, OnMinigameEnd;
 
+    [ReadOnly] public SceneType sceneType;
     public List<GameObject> Players { get; private set; }
     public int PlayerCount => Players.Count;
     public List<Camera> Cameras { get; private set; }
     public List<GameObject> MinigameBehaviours { get; private set; }
 
-    [SerializeField, ReadOnly] SceneType sceneType;
-
-    bool minigameStarted = false;
+    bool
+        minigameStarted = false;
     Camera cameraCanvas;
 
     private void Awake()
@@ -78,8 +78,8 @@ public class GameManager : MonoBehaviour
         Cameras = FindObjectsByType<Camera>().ToList();
         cameraCanvas = Cameras.Find((cam) => cam.name == "CameraCanvas");
         MinigameBehaviours = GameObject.FindGameObjectsWithTag("MinigameBehaviour").ToList();
-        //foreach (var item in Players) Debug.Log(item, item);
-        //foreach (var item in Cameras) Debug.Log(item, item);
+        foreach (var item in Players) Debug.Log(item, item);
+        foreach (var item in Cameras) Debug.Log(item, item);
         //Debug.Log(cameraCanvas);
         foreach (var item in MinigameBehaviours)
         {
@@ -88,7 +88,8 @@ public class GameManager : MonoBehaviour
         }
 
         ReplacePlayers();
-        MinigameStart();
+        if (!new SceneType[] { SceneType.Lobby }.Contains(sceneType))
+            MinigameStart();
     }
 
     void OnSceneChange(Scene scene, LoadSceneMode _ = 0)
@@ -197,10 +198,7 @@ public class GameManager : MonoBehaviour
 
     void ReplacePlayers(GameObject[] players = null)
     {
-        if (players == null)
-        {
-            players = Players.ToArray();
-        }
+        players ??= Players.ToArray();
 
         foreach (var player in players)
         {

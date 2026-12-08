@@ -30,7 +30,9 @@ public class PlayerControls : MonoBehaviour
     Vector3 moveInput, lookInput;
     float interactInput;
     RaycastHit hit;
-    bool isDead = false;
+    bool
+        isDead = false,
+        usePcControls = true;
 
     private void Awake()
     {
@@ -40,65 +42,43 @@ public class PlayerControls : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         pi = GetComponent<PlayerInput>();
 
-        //Debug.Log(pi.playerIndex);
-        //Debug.Log(GetComponent<PlayerInput>().currentControlScheme);
-
         if (pi.currentControlScheme == "Keyboard&Mouse")
         {
             //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
             //GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
+
             isHost = true;
-            if (transform.childCount > 1) transform.GetChild(1).gameObject.SetActive(false);
+            cam.targetDisplay = 1;
+            if (transform.childCount > 1)
+            {
+                transform.GetChild(1).gameObject.SetActive(false);
+                transform.GetChild(3).gameObject.SetActive(false);
+            }
+
+            moveAction = pi.actions.FindAction("Player/Move");
+            lookAction = pi.actions.FindAction("Player/Look");
+            interactAction = pi.actions.FindAction("Player/Interact");
         }
         else
         {
             //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
             //GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnPlayers);
-            cam.targetDisplay = 1;
+
+            usePcControls = false;
             if (transform.childCount > 1)
             {
                 cam = transform.GetChild(1).GetComponent<XROrigin>().Camera;
                 transform.GetChild(0).gameObject.SetActive(false);
+                transform.GetChild(2).gameObject.SetActive(false);
             }
         }
     }
     private void Start()
     {
-        //moveAction = InputSystem.actions.FindAction("Player/Move");
-        //lookAction = InputSystem.actions.FindAction("Player/Look");
-        //interactAction = InputSystem.actions.FindAction("Player/Interact");
-        moveAction = pi.actions.FindAction("Player/Move");
-        lookAction = pi.actions.FindAction("Player/Look");
-        interactAction = pi.actions.FindAction("Player/Interact");
-        //if (playerIndex == 0)
+        //if (GameManager.Instance.sceneType == SceneType.Lobby)
         //{
-        //    GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
-        //    isHost = true;
+        //    GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
         //}
-        //else
-        //{
-        //    GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
-        //}
-
-        //if (pi.currentControlScheme == "Keyboard&Mouse")
-        //{
-        //    //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
-        //    //GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
-        //    isHost = true;
-        //    if (transform.childCount > 1) transform.GetChild(1).gameObject.SetActive(false);
-        //}
-        //else
-        //{
-        //    //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
-        //    //GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnPlayers);
-        //    cam.targetDisplay = 1;
-        //    if (transform.childCount > 1)
-        //    {
-        //        cam = transform.GetChild(1).GetComponent<XROrigin>().Camera;
-        //        transform.GetChild(0).gameObject.SetActive(false);
-        //    }
-        //}
-        //cam.targetDisplay = playerIndex;
     }
     private void OnEnable()
     {
@@ -116,57 +96,33 @@ public class PlayerControls : MonoBehaviour
             Debug.DrawLine(cam.transform.position, cam.transform.position + cam.transform.forward * interactRange, Color.red);
         }
 
-        moveInput = (canMove) ?
+        if (usePcControls)
+        {
+            moveInput = (canMove) ?
             (transform.forward * moveAction.ReadValue<Vector2>().y + transform.right * moveAction.ReadValue<Vector2>().x) * mvtSpeed
             : Vector3.zero;
-        lookInput =
-            new Vector3(-lookAction.ReadValue<Vector2>().y, lookAction.ReadValue<Vector2>().x, 0) * rotSpeed;
-        interactInput = interactAction.ReadValue<float>();
+            lookInput =
+                new Vector3(-lookAction.ReadValue<Vector2>().y, lookAction.ReadValue<Vector2>().x, 0) * rotSpeed;
+            interactInput = interactAction.ReadValue<float>();
 
-        transform.Rotate(0, lookInput.y, 0);
+            transform.Rotate(0, lookInput.y, 0);
 
-        cam.transform.Rotate(lookInput.x, 0, 0);
-        cam.transform.localRotation =
-            new(Mathf.Clamp(cam.transform.localRotation.x, Quaternion.Euler(-90, 0, 0).x, Quaternion.Euler(90, 0, 0).x),
-            cam.transform.localRotation.y,
-            cam.transform.localRotation.z,
-            cam.transform.localRotation.w);
-
-        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out hit, interactRange))
-        {
-            //Debug.Log(hit.collider.gameObject, hit.collider.gameObject);
-            if (hit.collider.TryGetComponent(out InteractionObject interObj))
-            {
-                //Debug.Log(hit.collider.gameObject, hit.collider.gameObject);
-                if (interObj.interaction == Interaction.BoutonPlateforme)
-                {
-                    MarioParty.Instance.boutonHighlight = hit.collider.gameObject;
-                    //Debug.Log(MarioParty.Instance.boutonHighlight, this);
-                }
-
-                if (interactInput > .1f) interObj.Interact();
-            }
-            else
-            {
-                if (isHost)
-                {
-                    MarioParty.Instance.boutonHighlight = null;
-                    //Debug.Log("no more highlight");
-                }
-            }
+            cam.transform.Rotate(lookInput.x, 0, 0);
+            cam.transform.localRotation =
+                new(Mathf.Clamp(cam.transform.localRotation.x, Quaternion.Euler(-90, 0, 0).x, Quaternion.Euler(90, 0, 0).x),
+                cam.transform.localRotation.y,
+                cam.transform.localRotation.z,
+                cam.transform.localRotation.w);
         }
-        else
-        {
-            if (isHost)
-            {
-                MarioParty.Instance.boutonHighlight = null;
-                //Debug.Log("no more highlight");
-            }
-        }
+
+        InteractionHandler();
     }
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector3(moveInput.x, rb.linearVelocity.y, moveInput.z);
+        if (usePcControls)
+        {
+            rb.linearVelocity = new Vector3(moveInput.x, rb.linearVelocity.y, moveInput.z);
+        }
     }
     private void OnCollisionEnter(Collision collision)
     {
@@ -185,5 +141,30 @@ public class PlayerControls : MonoBehaviour
         //Destroy(gameObject);
         GeneralSpawner.Instance.SpawnObject(1, transform.position + new Vector3(0, 3));
         GeneralSpawner.Instance.PlaceObject(gameObject, -1, true);
+    }
+    void InteractionHandler()
+    {
+        switch (GameManager.Instance.sceneType)
+        {
+            case SceneType.MarioParty:
+                if (isHost) MarioParty.Instance.boutonHighlight = null;
+                break;
+        }
+
+        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out hit, interactRange))
+        {
+            //Debug.Log(hit.collider.gameObject, hit.collider.gameObject);
+            if (hit.collider.TryGetComponent(out InteractionObject interObj))
+            {
+                //Debug.Log(hit.collider.gameObject, hit.collider.gameObject);
+                if (interObj.interaction == Interaction.BoutonPlateforme)
+                {
+                    MarioParty.Instance.boutonHighlight = hit.collider.gameObject;
+                    //Debug.Log(MarioParty.Instance.boutonHighlight, this);
+                }
+
+                if (interactInput > .1f) interObj.Interact();
+            }
+        }
     }
 }
