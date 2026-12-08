@@ -7,6 +7,7 @@ using System.Linq;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
+using UnityEngine.Rendering.Universal;
 
 public class GameManager : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class GameManager : MonoBehaviour
     [SerializeField, ReadOnly] SceneType sceneType;
 
     bool minigameStarted = false;
+    Camera cameraCanvas;
 
     private void Awake()
     {
@@ -74,15 +76,18 @@ public class GameManager : MonoBehaviour
 
         Players = GameObject.FindGameObjectsWithTag("Player").ToList();
         Cameras = FindObjectsByType<Camera>().ToList();
+        cameraCanvas = Cameras.Find((cam) => cam.name == "CameraCanvas");
         MinigameBehaviours = GameObject.FindGameObjectsWithTag("MinigameBehaviour").ToList();
         //foreach (var item in Players) Debug.Log(item, item);
         //foreach (var item in Cameras) Debug.Log(item, item);
+        //Debug.Log(cameraCanvas);
         foreach (var item in MinigameBehaviours)
         {
             //Debug.Log(item, item);
             item.SetActive(false);
         }
 
+        ReplacePlayers();
         MinigameStart();
     }
 
@@ -114,6 +119,11 @@ public class GameManager : MonoBehaviour
     }
     void OnPlayerJoined(PlayerInput playerInput)
     {
+        if (!Players.Exists((player) => player == playerInput.gameObject))
+            Players.Add(playerInput.gameObject);
+        ReplacePlayers(new GameObject[] { playerInput.gameObject });
+        if (cameraCanvas != null) playerInput.camera.GetUniversalAdditionalCameraData().cameraStack.Add(cameraCanvas);
+
         Debug.Log($"{playerInput} has joined");
         Debug.Log(PlayerInput.all.Count);
         Debug.Log(playerInput.name);
@@ -151,6 +161,7 @@ public class GameManager : MonoBehaviour
     }
     void OnPlayerLeft(PlayerInput playerInput)
     {
+        Players.Remove(playerInput.gameObject);
         Debug.Log($"{playerInput} has left");
     }
 
@@ -182,5 +193,21 @@ public class GameManager : MonoBehaviour
         //Debug.Log(PlayerInputManager.instance.playerCount);
         PlayerInput pi = player.GetComponent<PlayerInput>();
         PlayerInputManager.instance.JoinPlayer(controlScheme: pi.currentControlScheme, pairWithDevices: pi.devices.ToArray());
+    }
+
+    void ReplacePlayers(GameObject[] players = null)
+    {
+        if (players == null)
+        {
+            players = Players.ToArray();
+        }
+
+        foreach (var player in players)
+        {
+            if (player.GetComponent<PlayerInput>().currentControlScheme == "Keyboard&Mouse")
+                GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnHost);
+            else
+                GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnPlayers);
+        }
     }
 }

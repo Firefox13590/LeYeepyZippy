@@ -42,6 +42,25 @@ public class PlayerControls : MonoBehaviour
 
         //Debug.Log(pi.playerIndex);
         //Debug.Log(GetComponent<PlayerInput>().currentControlScheme);
+
+        if (pi.currentControlScheme == "Keyboard&Mouse")
+        {
+            //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
+            //GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
+            isHost = true;
+            if (transform.childCount > 1) transform.GetChild(1).gameObject.SetActive(false);
+        }
+        else
+        {
+            //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+            //GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnPlayers);
+            cam.targetDisplay = 1;
+            if (transform.childCount > 1)
+            {
+                cam = transform.GetChild(1).GetComponent<XROrigin>().Camera;
+                transform.GetChild(0).gameObject.SetActive(false);
+            }
+        }
     }
     private void Start()
     {
@@ -61,24 +80,24 @@ public class PlayerControls : MonoBehaviour
         //    GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
         //}
 
-        if (pi.currentControlScheme == "Keyboard&Mouse")
-        {
-            //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
-            GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
-            isHost = true;
-            cam.targetDisplay = 2;
-            if (transform.childCount > 1) transform.GetChild(1).gameObject.SetActive(false);
-        }
-        else
-        {
-            //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
-            GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnPlayers);
-            if (transform.childCount > 1)
-            {
-                cam = transform.GetChild(1).GetComponent<XROrigin>().Camera;
-                transform.GetChild(0).gameObject.SetActive(false);
-            }
-        }
+        //if (pi.currentControlScheme == "Keyboard&Mouse")
+        //{
+        //    //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(12, 11.5f, 0));
+        //    //GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
+        //    isHost = true;
+        //    if (transform.childCount > 1) transform.GetChild(1).gameObject.SetActive(false);
+        //}
+        //else
+        //{
+        //    //GeneralSpawner.Instance.PlaceObject(gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+        //    //GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnPlayers);
+        //    cam.targetDisplay = 1;
+        //    if (transform.childCount > 1)
+        //    {
+        //        cam = transform.GetChild(1).GetComponent<XROrigin>().Camera;
+        //        transform.GetChild(0).gameObject.SetActive(false);
+        //    }
+        //}
         //cam.targetDisplay = playerIndex;
     }
     private void OnEnable()
