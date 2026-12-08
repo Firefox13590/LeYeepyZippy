@@ -6,21 +6,25 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
-using Random = UnityEngine.Random;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.InputSystem.Utilities;
+using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     public static Action OnMinigameStart, OnMinigameEnd;
 
+    [ReadOnly] public SceneType sceneType;
     public List<GameObject> Players { get; private set; }
     public int PlayerCount => Players.Count;
     public List<Camera> Cameras { get; private set; }
     public List<GameObject> MinigameBehaviours { get; private set; }
 
-    [SerializeField, ReadOnly] SceneType sceneType;
-
-    bool minigameStarted = false;
+    bool
+        minigameStarted = false,
+        canInputKeys = false;
+    Camera cameraCanvas;
 
     private void Awake()
     {
@@ -33,13 +37,8 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
-    private void Start()
-    {
-        for (int i = 0; i < InputSystem.devices.Count; i++)
-        {
-            Debug.Log(InputSystem.devices[i].displayName);
-        }
+
+        //InputSystem.actions.FindAction("UI").Disable();
     }
     private void OnEnable()
     {
@@ -55,32 +54,74 @@ public class GameManager : MonoBehaviour
         PlayerInputManager.instance.onPlayerJoined -= OnPlayerJoined;
         PlayerInputManager.instance.onPlayerLeft -= OnPlayerLeft;
     }
+    private void Update()
+    {
+        if (canInputKeys && Keyboard.current != null && Keyboard.current.ctrlKey.isPressed)
+        {
+            bool isNumeric = canInputKeys = false;
+            int numericValue = -1;
+
+            InputSystem.onAnyButtonPress.CallOnce((key) =>
+            {
+                //Debug.Log($"{key} was pressed");
+                //Debug.Log(key.name);
+                //Debug.Log(key.displayName);
+                //Debug.Log(key.name.Any(char.IsDigit));
+                key.name.Any((c) =>
+                {
+                    if (char.IsDigit(c))
+                    {
+                        isNumeric = true;
+                        numericValue = (int)char.GetNumericValue(c);
+                        //Debug.Log(isNumeric);
+                        //Debug.Log(numericValue);
+                        //Debug.Log(Enum.IsDefined(typeof(SceneType), numericValue));
+
+                        if (numericValue >= 0 && Enum.IsDefined(typeof(SceneType), numericValue))
+                        {
+                            ChangeScene(numericValue);
+                        }
+                        return true;
+                    }
+                    return false;
+                });
+            });
+        }
+        if (canInputKeys && Keyboard.current != null && Keyboard.current.ctrlKey.wasReleasedThisFrame) canInputKeys = true;
+    }
 
 
 
     private void Init()
     {
         Cursor.lockState = CursorLockMode.Locked;
+        minigameStarted = false;
+        canInputKeys = false;
 
         if (sceneType == SceneType.MarioParty)
         {
-            GameObject host = GeneralSpawner.Instance.SpawnObject(0, new Vector3(12, 11.5f, 0));
-            host.GetComponent<PlayerControls>().isHost = true;
-            GeneralSpawner.Instance.SpawnObject(0, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+            //GameObject host = GeneralSpawner.Instance.SpawnObject(0, new Vector3(12, 11.5f, 0));
+            //host.GetComponent<PlayerControls>().isHost = true;
+            //GeneralSpawner.Instance.SpawnObject(0, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
         }
 
         Players = GameObject.FindGameObjectsWithTag("Player").ToList();
         Cameras = FindObjectsByType<Camera>().ToList();
+        cameraCanvas = Cameras.Find((cam) => cam.name == "CameraCanvas");
         MinigameBehaviours = GameObject.FindGameObjectsWithTag("MinigameBehaviour").ToList();
-        //foreach (var item in Players) Debug.Log(item, item);
-        //foreach (var item in Cameras) Debug.Log(item, item);
+        foreach (var item in Players) Debug.Log(item, item);
+        foreach (var item in Cameras) Debug.Log(item, item);
+        //Debug.Log(cameraCanvas);
         foreach (var item in MinigameBehaviours)
         {
             //Debug.Log(item, item);
             item.SetActive(false);
         }
 
-        MinigameStart();
+        ReplacePlayers();
+        Invoke(nameof(AllowKeyInputs), 1f);
+        if (!new SceneType[] { SceneType.Lobby }.Contains(sceneType))
+            MinigameStart();
     }
 
     void OnSceneChange(Scene scene, LoadSceneMode _ = 0)
@@ -111,6 +152,11 @@ public class GameManager : MonoBehaviour
     }
     void OnPlayerJoined(PlayerInput playerInput)
     {
+        if (!Players.Exists((player) => player == playerInput.gameObject))
+            Players.Add(playerInput.gameObject);
+        ReplacePlayers(new GameObject[] { playerInput.gameObject });
+        if (cameraCanvas != null) playerInput.camera.GetUniversalAdditionalCameraData().cameraStack.Add(cameraCanvas);
+
         Debug.Log($"{playerInput} has joined");
         Debug.Log(PlayerInput.all.Count);
         Debug.Log(playerInput.name);
@@ -131,17 +177,24 @@ public class GameManager : MonoBehaviour
         //{
         //    Debug.Log(item);
         //}
-        Debug.Log(playerInput.devices);
+        //Debug.Log(playerInput.devices);
         for (int i = 0; i < playerInput.devices.Count; i++)
         {
             Debug.Log(playerInput.devices[i]);
             Debug.Log(playerInput.devices[i].deviceId);
         }
 
+        //if (playerInput.currentControlScheme == "Keyboard&Mouse")
+        //    GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(12, 11.5f, 0));
+        //else
+        //    GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
+
+
         if (!minigameStarted) MinigameStart();
     }
     void OnPlayerLeft(PlayerInput playerInput)
     {
+        Players.Remove(playerInput.gameObject);
         Debug.Log($"{playerInput} has left");
     }
 
@@ -157,6 +210,7 @@ public class GameManager : MonoBehaviour
     public void MinigameStart()
     {
         OnMinigameStart?.Invoke();
+        canInputKeys = true;
         foreach (var item in MinigameBehaviours)
         {
             item.SetActive(true);
@@ -174,4 +228,19 @@ public class GameManager : MonoBehaviour
         PlayerInput pi = player.GetComponent<PlayerInput>();
         PlayerInputManager.instance.JoinPlayer(controlScheme: pi.currentControlScheme, pairWithDevices: pi.devices.ToArray());
     }
+
+    void ReplacePlayers(GameObject[] players = null)
+    {
+        players ??= Players.ToArray();
+
+        foreach (var player in players)
+        {
+            if (player.GetComponent<PlayerInput>().currentControlScheme == "Keyboard&Mouse")
+                GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnHost);
+            else
+                GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnPlayers);
+        }
+    }
+
+    void AllowKeyInputs() => canInputKeys = true;
 }
