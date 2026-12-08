@@ -6,8 +6,15 @@ public class GeneralSpawner : MonoBehaviour
 {
     public static GeneralSpawner Instance;
 
-    [SerializeField] GameObject[] spawnObjects;
-    [SerializeField] GameObject[] spawnAreas;
+    [SerializeField]
+    GameObject[]
+        spawnObjects,
+        spawnAreas;
+
+    public GameObject
+        spawnHost,
+        spawnPlayers;
+
 
     void Awake()
     {
@@ -19,16 +26,31 @@ public class GeneralSpawner : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        //Debug.Log(spawnHost, spawnHost);
+        //Debug.Log(spawnPlayers, spawnPlayers);
     }
 
 
 
     Vector3 SelectRandomMeshVertex(GameObject obj)
     {
-        Mesh mesh = obj.GetComponent<MeshFilter>().mesh;
+        //Mesh mesh = obj.GetComponent<MeshFilter>().mesh;
         //Debug.Log(mesh.vertices[Random.Range(0, mesh.vertexCount)]);
         //Debug.Log(obj.transform.TransformPoint(mesh.vertices[Random.Range(0, mesh.vertexCount)]));
-        return obj.transform.TransformPoint(mesh.vertices[Random.Range(0, mesh.vertexCount)]);
+
+        //if (mesh != null)
+        if (obj.TryGetComponent<MeshFilter>(out MeshFilter meshfilter))
+        {
+            Mesh mesh = meshfilter.mesh;
+            //Debug.Log(obj.transform.TransformPoint(mesh.vertices[Random.Range(0, mesh.vertexCount)]));
+            return obj.transform.TransformPoint(mesh.vertices[Random.Range(0, mesh.vertexCount)]);
+        }
+        else
+        {
+            //Debug.Log(obj.transform.position);
+            return obj.transform.position;
+        }
     }
 
     public GameObject SpawnObject(int indexObject, int indexArea, Vector3 position, Transform parent, bool spawnEachObject, bool spawnOnEachArea, bool spawnRandomObject, bool spawnOnRandomArea, bool justPlaceInstance)
@@ -39,7 +61,7 @@ public class GeneralSpawner : MonoBehaviour
             indexArea >= spawnAreas.Length |
             indexArea < 0
             )
-            throw new IndexOutOfRangeException("La position demandï¿½e doit ï¿½tre valide pour les objects et les areas");
+            throw new IndexOutOfRangeException("La position demandée doit être valide pour les objects et les areas");
         if (spawnObjects[indexObject] == null | spawnAreas[indexArea] == null) throw new NullReferenceException();
 
         int
@@ -53,7 +75,7 @@ public class GeneralSpawner : MonoBehaviour
         }
         else if (spawnEachObject && spawnOnEachArea)
         {
-            if (spawnObjects.Length != spawnAreas.Length) throw new Exception("spawnObjects et spawnAreas ne sont pas de mï¿½me taille.");
+            if (spawnObjects.Length != spawnAreas.Length) throw new Exception("spawnObjects et spawnAreas ne sont pas de même taille.");
             for (int i = 0; i < spawnObjects.Length; i++)
             {
                 finalPosObj = (spawnRandomObject) ? Random.Range(0, spawnObjects.Length) : i;
@@ -105,6 +127,7 @@ public class GeneralSpawner : MonoBehaviour
 
     public void PlaceObject(GameObject gameObject, int indexArea, Vector3 position)
     {
+        Debug.Log(position);
         if (indexArea == -1)
         {
             gameObject.transform.position = position;
@@ -147,4 +170,5 @@ public class GeneralSpawner : MonoBehaviour
             PlaceObject(gameObject, -1, positions[i]);
         }
     }
+    public void PlaceObject(GameObject gameObject, GameObject spawnObject) => PlaceObject(gameObject, -1, SelectRandomMeshVertex(spawnObject));
 }
