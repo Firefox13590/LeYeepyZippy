@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 5458345892145439644}
   m_Layer: 0
   m_Name: PlayerRagdoll
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -155,3 +155,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59e365de0327346429c6a75aff9ec0da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRagdoll
+  mvtSpeed: 5
