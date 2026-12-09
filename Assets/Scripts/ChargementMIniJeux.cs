@@ -1,3 +1,4 @@
+using Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
@@ -18,29 +19,23 @@ public class ChargementMIniJeux : MonoBehaviour
         Debug.Log(XRController.rightHand);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
     public void LoadDuel()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene((int)SceneType.Duel);
     }
 
     public void LoadMario()
     {
-        SceneManager.LoadScene(2);
+        SceneManager.LoadScene((int)SceneType.MarioParty);
     }
 
     public void LoadCrusher()
     {
-        SceneManager.LoadScene(3);
+        SceneManager.LoadScene((int)SceneType.Crusher);
     }
 
     public void LoadSniper()
     {
-        SceneManager.LoadScene(4);
+        SceneManager.LoadScene((int)SceneType.CPOCC);
     }
 }

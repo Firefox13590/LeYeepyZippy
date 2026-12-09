@@ -1,6 +1,10 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Animations/AnimationCrusher/AnimCrusher.meta
 guid: 605d066e8ef25a24385d7c588cb4c67d
 folderAsset: yes
+========
+guid: 0bdc670dca66877498aa3e23797c96b8
+>>>>>>>> d47b1971e072df47f33e38631073afb611330fde:Assets/Scenes/DuwudTestVR.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 
