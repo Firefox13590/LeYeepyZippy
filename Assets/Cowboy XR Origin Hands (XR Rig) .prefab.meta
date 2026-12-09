@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Cowboy XR Origin Hands (XR Rig) .prefab.meta
 guid: d29581d475e3455498991e160fdd6e7f
+========
+guid: afd02eaa3e9429e4d9a9065579a1327b
+>>>>>>>> dev:Assets/Prefabs/Ground1.prefab.meta
 PrefabImporter:
   externalObjects: {}
   userData: 
