@@ -54,4 +54,25 @@ namespace Data
             this.indexBonneReponse = indexBonneReponse;
         }
     }
+
+
+    public enum Interaction
+    {
+        None = 0,
+        BoutonPlateforme
+    }
+
+    public class Question
+    {
+        public string question;
+        public string[] reponses;
+        public int indexBonneReponse;
+
+        public Question(string question, string[] reponses, int indexBonneReponse)
+        {
+            this.question = question;
+            this.reponses = reponses;
+            this.indexBonneReponse = indexBonneReponse;
+        }
+    }
 }
