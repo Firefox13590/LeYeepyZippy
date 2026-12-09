@@ -4,6 +4,7 @@ using System;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 using Random = UnityEngine.Random;
 using ReadOnlyAttribute = NaughtyAttributes.ReadOnlyAttribute;
 
@@ -48,7 +49,8 @@ public class PlayerControls : MonoBehaviour
             //GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
 
             isHost = true;
-            cam.targetDisplay = 1;
+            //cam.targetDisplay = 1;
+            cam.stereoTargetEye = StereoTargetEyeMask.None;
             if (transform.childCount > 1)
             {
                 transform.GetChild(1).gameObject.SetActive(false);
@@ -68,6 +70,8 @@ public class PlayerControls : MonoBehaviour
             if (transform.childCount > 1)
             {
                 cam = transform.GetChild(1).GetComponent<XROrigin>().Camera;
+                //cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.Cameras.Find((cam) => cam.name == "CameraCanvas"));
+                cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.cameraCanvas);
                 transform.GetChild(0).gameObject.SetActive(false);
                 transform.GetChild(2).gameObject.SetActive(false);
             }
@@ -114,6 +118,8 @@ public class PlayerControls : MonoBehaviour
                 cam.transform.localRotation.z,
                 cam.transform.localRotation.w);
         }
+
+        if (Vector3.Distance(Vector3.zero, gameObject.transform.position) > 1000) GeneralSpawner.Instance.PlaceObject(gameObject, -1, true);
 
         InteractionHandler();
     }
