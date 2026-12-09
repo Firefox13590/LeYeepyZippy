@@ -1,12 +1,6 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Audio.meta
-guid: 914c8f32a747b404e824f32dc6d4eb47
-folderAsset: yes
-DefaultImporter:
-========
 guid: 9f448cf48eb6baa48820a71c4fc4c257
 PrefabImporter:
->>>>>>>> firefox:Assets/Prefabs/PlayerPCVR.prefab.meta
   externalObjects: {}
   userData: 
   assetBundleName: 
