@@ -27,6 +27,7 @@ public class GeneralSpawner : MonoBehaviour
             Destroy(gameObject);
         }
 
+        tag = "MinigameBehaviour";
         //Debug.Log(spawnHost, spawnHost);
         //Debug.Log(spawnPlayers, spawnPlayers);
     }
@@ -127,7 +128,7 @@ public class GeneralSpawner : MonoBehaviour
 
     public void PlaceObject(GameObject gameObject, int indexArea, Vector3 position)
     {
-        Debug.Log(position);
+        //Debug.Log(position);
         if (indexArea == -1)
         {
             gameObject.transform.position = position;
