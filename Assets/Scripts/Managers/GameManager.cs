@@ -6,7 +6,6 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.InputSystem.Utilities;
 using Unity.VisualScripting;
 
@@ -20,11 +19,11 @@ public class GameManager : MonoBehaviour
     public int PlayerCount => Players.Count;
     public List<Camera> Cameras { get; private set; }
     public List<GameObject> MinigameBehaviours { get; private set; }
+    public Camera cameraCanvas;
 
     bool
         minigameStarted = false,
         canInputKeys = false;
-    Camera cameraCanvas;
 
     private void Awake()
     {
@@ -155,7 +154,7 @@ public class GameManager : MonoBehaviour
         if (!Players.Exists((player) => player == playerInput.gameObject))
             Players.Add(playerInput.gameObject);
         ReplacePlayers(new GameObject[] { playerInput.gameObject });
-        if (cameraCanvas != null) playerInput.camera.GetUniversalAdditionalCameraData().cameraStack.Add(cameraCanvas);
+        //if (cameraCanvas != null) playerInput.camera.GetUniversalAdditionalCameraData().cameraStack.Add(cameraCanvas);
 
         Debug.Log($"{playerInput} has joined");
         Debug.Log(PlayerInput.all.Count);

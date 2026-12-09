@@ -1,11 +1,6 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Resources/OVROverlayCanvasSettings.asset.meta
 guid: f4130c03eae8bdb4fb63d5273f8b3e4a
 NativeFormatImporter:
-========
-guid: 9f448cf48eb6baa48820a71c4fc4c257
-PrefabImporter:
->>>>>>>> firefox:Assets/Prefabs/PlayerPCVR.prefab.meta
   externalObjects: {}
   mainObjectFileID: 11400000
   userData: 

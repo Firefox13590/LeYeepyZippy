@@ -31,7 +31,7 @@ namespace Data
         /// <summary>
         /// Ça passe ou ça casse.
         /// </summary>
-        CPOCC
+        CPOCC,
     }
 
 
