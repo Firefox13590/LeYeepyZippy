@@ -6385,14 +6385,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 754559962}
+      - m_Target: {fileID: 1491325295}
         m_TargetAssemblyTypeName: RandomPorte, Assembly-CSharp
-        m_MethodName: choixQuestionCapitale
-        m_Mode: 1
+        m_MethodName: choixQuestion
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 6
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -7602,14 +7602,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 895096629}
+      - m_Target: {fileID: 1491325295}
         m_TargetAssemblyTypeName: RandomPorte, Assembly-CSharp
-        m_MethodName: choisQuestionSteve
-        m_Mode: 1
+        m_MethodName: choixQuestion
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -9475,14 +9475,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1050178201}
+      - m_Target: {fileID: 1491325295}
         m_TargetAssemblyTypeName: RandomPorte, Assembly-CSharp
-        m_MethodName: choisQuestionSpider
-        m_Mode: 1
+        m_MethodName: choixQuestion
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -10181,14 +10181,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1096084598}
+      - m_Target: {fileID: 1491325295}
         m_TargetAssemblyTypeName: RandomPorte, Assembly-CSharp
-        m_MethodName: choixQuestionOlympique
-        m_Mode: 1
+        m_MethodName: choixQuestion
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 7
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -13542,14 +13542,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1386785945}
+      - m_Target: {fileID: 1491325295}
         m_TargetAssemblyTypeName: RandomPorte, Assembly-CSharp
-        m_MethodName: choixQuestionOcean
-        m_Mode: 1
+        m_MethodName: choixQuestion
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 5
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -14786,8 +14786,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1491325295}
         m_TargetAssemblyTypeName: RandomPorte, Assembly-CSharp
-        m_MethodName: choisQuestionMario
-        m_Mode: 1
+        m_MethodName: choixQuestion
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -18808,14 +18808,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1780543654}
+      - m_Target: {fileID: 1491325295}
         m_TargetAssemblyTypeName: RandomPorte, Assembly-CSharp
-        m_MethodName: choixQuestionPlateforme
-        m_Mode: 1
+        m_MethodName: choixQuestion
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 8
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -20910,14 +20910,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1934502168}
+      - m_Target: {fileID: 1491325295}
         m_TargetAssemblyTypeName: RandomPorte, Assembly-CSharp
-        m_MethodName: choixQuestionMontagne
-        m_Mode: 1
+        m_MethodName: choixQuestion
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -22485,14 +22485,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2035549054}
+      - m_Target: {fileID: 1491325295}
         m_TargetAssemblyTypeName: RandomPorte, Assembly-CSharp
-        m_MethodName: choixQuestionPlanete
-        m_Mode: 1
+        m_MethodName: choixQuestion
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 4
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0

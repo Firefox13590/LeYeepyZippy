@@ -1,9 +1,11 @@
 using Data;
+using System.Collections;
 using TMPro;
 using Unity.Multiplayer.Center.Common;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 using static System.Net.Mime.MediaTypeNames;
 
 public class RandomPorte : MonoBehaviour
@@ -18,9 +20,12 @@ public class RandomPorte : MonoBehaviour
     public int[] nombreQuestion;
 
     public int compteur = 0;
+    public float cooldownValue = 1;
 
 
     Question[] questions;
+    float cooldown = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,6 +51,10 @@ public class RandomPorte : MonoBehaviour
     void Update()
     {
         //Invoke("spawnPorte", 1f);
+        if (cooldown > 0)
+        {
+            cooldown = Mathf.Max(0, cooldown - Time.deltaTime);
+        }
     }
 
 
@@ -63,7 +72,7 @@ public class RandomPorte : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("trigger") && compteur <5)
+        if (other.gameObject.CompareTag("trigger") && compteur < 5)
         {
             GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
             port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[questionPosition].question;
@@ -171,5 +180,25 @@ public class RandomPorte : MonoBehaviour
         port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[8].reponses[1];
     }
 
+    public void choixQuestion(int position)
+    {
+        if (cooldown == 0)
+        {
+            questionPosition = position;
+            Debug.Log(questionPosition);
+            Debug.Log("Spider");
+            GameObject port = Instantiate(GAquestions, new Vector3(1.99f, 0, 3f), Quaternion.identity);
+            port.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text = questions[questionPosition].question;
+            port.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = questions[questionPosition].reponses[0];
+            port.transform.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text = questions[questionPosition].reponses[1];
+            //StartCoroutine(delayBouton());
+            cooldown = cooldownValue;
+        }
+    }
 
+    IEnumerator delayBouton()
+    {
+        yield return new WaitForSeconds(2f);
+    }
 }
+
