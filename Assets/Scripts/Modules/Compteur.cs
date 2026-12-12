@@ -13,7 +13,7 @@ public class Compteur : MonoBehaviour
         variation = -1;
     [SerializeField]
     float
-        delaiPremiereVariation = 1,
+        delaiPremiereVariation = 3,
         delaiEntreVariations = 1;
 
     [SerializeField, ReadOnly] int valeur;
@@ -22,6 +22,7 @@ public class Compteur : MonoBehaviour
 
     private void Awake()
     {
+        tag = "MinigameBehaviour";
         valeur = depart;
         text = GetComponent<TextMeshProUGUI>();
     }

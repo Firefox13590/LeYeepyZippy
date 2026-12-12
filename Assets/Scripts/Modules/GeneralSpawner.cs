@@ -18,6 +18,7 @@ public class GeneralSpawner : MonoBehaviour
 
     void Awake()
     {
+        tag = "MinigameBehaviour";
         if (Instance == null)
         {
             Instance = this;
@@ -27,7 +28,6 @@ public class GeneralSpawner : MonoBehaviour
             Destroy(gameObject);
         }
 
-        tag = "MinigameBehaviour";
         //Debug.Log(spawnHost, spawnHost);
         //Debug.Log(spawnPlayers, spawnPlayers);
     }

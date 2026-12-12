@@ -21,7 +21,7 @@ public class ChargementMIniJeux : MonoBehaviour
 
     public void LoadDuel()
     {
-        SceneManager.LoadScene((int)SceneType.Duel);
+        //SceneManager.LoadScene((int)SceneType.Duel);
     }
 
     public void LoadMario()

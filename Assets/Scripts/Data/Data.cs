@@ -10,7 +10,7 @@ namespace Data
         /// <summary>
         /// Menu, accueil.
         /// </summary>
-        Menu,
+        //Menu,
         /// <summary>
         /// Lobby, salle d'attente, accueil gameshow.
         /// </summary>
@@ -23,7 +23,7 @@ namespace Data
         /// <summary>
         /// Duel style cowboy.
         /// </summary>
-        Duel,
+        //Duel,
         /// <summary>
         /// Trouver le trou sur la plateforme.
         /// </summary>

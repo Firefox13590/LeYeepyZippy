@@ -53,8 +53,8 @@ public class PlayerControls : MonoBehaviour
             cam.stereoTargetEye = StereoTargetEyeMask.None;
             if (transform.childCount > 1)
             {
-                transform.GetChild(1).gameObject.SetActive(false);
-                transform.GetChild(3).gameObject.SetActive(false);
+                transform.GetChild(1).gameObject.SetActive(false); // xr origin (joueur vr)
+                transform.GetChild(3).gameObject.SetActive(false); // model participant (joueur vr)
             }
 
             moveAction = pi.actions.FindAction("Player/Move");
@@ -70,12 +70,12 @@ public class PlayerControls : MonoBehaviour
             if (transform.childCount > 1)
             {
                 cam = transform.GetChild(1).GetComponent<XROrigin>().Camera;
-                //cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.Cameras.Find((cam) => cam.name == "CameraCanvas"));
-                cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.cameraCanvas);
-                transform.GetChild(0).gameObject.SetActive(false);
-                transform.GetChild(2).gameObject.SetActive(false);
+                transform.GetChild(0).gameObject.SetActive(false); // camera hote (joueur pc)
+                transform.GetChild(2).gameObject.SetActive(false); // model hote (joueur pc)
             }
         }
+        //cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.Cameras.Find((cam) => cam.name == "CameraCanvas"));
+        cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.cameraCanvas);
     }
     private void Start()
     {
@@ -86,10 +86,12 @@ public class PlayerControls : MonoBehaviour
     }
     private void OnEnable()
     {
+        GameManager.OnMinigameStart += () => canMove = true;
         GameManager.OnMinigameEnd += () => canMove = false;
     }
     private void OnDisable()
     {
+        GameManager.OnMinigameStart -= () => canMove = true;
         GameManager.OnMinigameEnd -= () => canMove = false;
     }
     // Update is called once per frame

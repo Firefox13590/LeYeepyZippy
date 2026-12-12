@@ -9,6 +9,10 @@ public class CameraStream : MonoBehaviour
 
     Camera camera;
 
+    private void Awake()
+    {
+        tag = "MinigameBehaviour";
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
