@@ -103,13 +103,6 @@ public class GameManager : MonoBehaviour
         minigameStarted = false;
         allowDebugKeys = false;
 
-        if (sceneType == SceneType.MarioParty)
-        {
-            //GameObject host = GeneralSpawner.Instance.SpawnObject(0, new Vector3(12, 11.5f, 0));
-            //host.GetComponent<PlayerControls>().isHost = true;
-            //GeneralSpawner.Instance.SpawnObject(0, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
-        }
-
         Players = GameObject.FindGameObjectsWithTag("Player").ToList();
         Cameras = FindObjectsByType<Camera>().ToList();
         cameraCanvas = Cameras.Find((cam) => cam.name == "CameraCanvas");
@@ -169,9 +162,9 @@ public class GameManager : MonoBehaviour
         //if (cameraCanvas != null) playerInput.camera.GetUniversalAdditionalCameraData().cameraStack.Add(cameraCanvas);
 
         Debug.Log($"{playerInput} has joined");
-        Debug.Log(PlayerInput.all.Count);
+        //Debug.Log(PlayerInput.all.Count);
         Debug.Log(playerInput.name);
-        Debug.Log(playerInput.playerIndex);
+        //Debug.Log(playerInput.playerIndex);
         Debug.Log(playerInput.currentControlScheme);
         //Debug.Log(playerInput.actions);
         //foreach (var item in playerInput.actions)
@@ -189,17 +182,11 @@ public class GameManager : MonoBehaviour
         //    Debug.Log(item);
         //}
         //Debug.Log(playerInput.devices);
-        for (int i = 0; i < playerInput.devices.Count; i++)
-        {
-            Debug.Log(playerInput.devices[i]);
-            Debug.Log(playerInput.devices[i].deviceId);
-        }
-
-        //if (playerInput.currentControlScheme == "Keyboard&Mouse")
-        //    GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(12, 11.5f, 0));
-        //else
-        //    GeneralSpawner.Instance.PlaceObject(playerInput.gameObject, new Vector3(Random.Range(-3, 4), 5, Random.Range(-3, 4)));
-
+        //for (int i = 0; i < playerInput.devices.Count; i++)
+        //{
+        //    Debug.Log(playerInput.devices[i]);
+        //    Debug.Log(playerInput.devices[i].deviceId);
+        //}
 
         if (!minigameStarted) MinigameStart();
     }

@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering.Universal;
 
 public class PreviewCamera : MonoBehaviour
 {
@@ -19,19 +18,19 @@ public class PreviewCamera : MonoBehaviour
 
     private void Awake()
     {
-        target ??= gameObject;
+        if (target == null) target = gameObject;
         cam = target.GetComponent<Camera>();
         anim = target.GetComponent<Animator>();
+        Debug.Log(target);
+        Debug.Log(anim);
+        Debug.Log(cam);
         if (anim == null)
         {
+            Debug.Log("Animator absent");
             //OnPreviewCameraEnded?.Invoke();
             //enabled = false;
             EndPreview();
         }
-    }
-    private void Start()
-    {
-        Debug.Log(PlayerInputManager.instance.playerCount);
     }
     // Update is called once per frame
     //void Update()
@@ -67,6 +66,8 @@ public class PreviewCamera : MonoBehaviour
 
     public void EndPreview()
     {
+        Debug.Log(anim);
+        Debug.Log(cam);
         foreach (var item in objectsToActivate)
         {
             item.SetActive(true);
@@ -75,9 +76,10 @@ public class PreviewCamera : MonoBehaviour
         {
             item.SetActive(false);
         }
-        if (anim != null) anim.enabled = false;
-        if (cam != null) cam.depth = -1;
-        //if (cam != null) cam.GetUniversalAdditionalCameraData().pr = -1;
+        //if (anim != null) anim.enabled = false;
+        //if (cam != null) cam.depth = -1;
+        anim.enabled = false;
+        cam.depth = -1;
 
         OnPreviewCameraEnded?.Invoke();
         if (destroyObject)

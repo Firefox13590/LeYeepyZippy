@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5251749153081823642}
   - component: {fileID: 8768256581849442009}
   - component: {fileID: 4311680636075797100}
+  - component: {fileID: 5090685827322330094}
   m_Layer: 0
   m_Name: Question
   m_TagString: Untagged
@@ -74,8 +75,23 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &5090685827322330094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683798803880344719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a596ad6c278201498688c94b6e0ced2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetectionBonneRep
+  collBonneRep: {fileID: 8164529677289024099}
+  collMauvaiseRep: {fileID: 1101025978897392709}
+  compteur: {fileID: 0}
 --- !u!1 &2270182790694464395
 GameObject:
   m_ObjectHideFlags: 0
