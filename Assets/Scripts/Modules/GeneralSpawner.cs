@@ -28,6 +28,7 @@ public class GeneralSpawner : MonoBehaviour
             Destroy(gameObject);
         }
 
+        tag = "MinigameBehaviour";
         //Debug.Log(spawnHost, spawnHost);
         //Debug.Log(spawnPlayers, spawnPlayers);
     }
