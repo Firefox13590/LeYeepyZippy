@@ -62,7 +62,7 @@ public class GeneralSpawner : MonoBehaviour
             indexArea >= spawnAreas.Length |
             indexArea < 0
             )
-            throw new IndexOutOfRangeException("La position demandée doit être valide pour les objects et les areas");
+            throw new IndexOutOfRangeException("La position demandï¿½e doit ï¿½tre valide pour les objects et les areas");
         if (spawnObjects[indexObject] == null | spawnAreas[indexArea] == null) throw new NullReferenceException();
 
         int
@@ -76,7 +76,7 @@ public class GeneralSpawner : MonoBehaviour
         }
         else if (spawnEachObject && spawnOnEachArea)
         {
-            if (spawnObjects.Length != spawnAreas.Length) throw new Exception("spawnObjects et spawnAreas ne sont pas de même taille.");
+            if (spawnObjects.Length != spawnAreas.Length) throw new Exception("spawnObjects et spawnAreas ne sont pas de mï¿½me taille.");
             for (int i = 0; i < spawnObjects.Length; i++)
             {
                 finalPosObj = (spawnRandomObject) ? Random.Range(0, spawnObjects.Length) : i;
