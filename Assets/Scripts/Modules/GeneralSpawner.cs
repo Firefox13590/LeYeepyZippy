@@ -18,7 +18,7 @@ public class GeneralSpawner : MonoBehaviour
 
     void Awake()
     {
-        tag = "MinigameBehaviour";
+        if (CompareTag("Untagged")) tag = "MinigameBehaviour";
         if (Instance == null)
         {
             Instance = this;

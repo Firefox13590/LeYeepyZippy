@@ -1,11 +1,9 @@
 using Data;
-using NaughtyAttributes;
 using System;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
-using Random = UnityEngine.Random;
 using ReadOnlyAttribute = NaughtyAttributes.ReadOnlyAttribute;
 
 public class PlayerControls : MonoBehaviour
@@ -76,13 +74,6 @@ public class PlayerControls : MonoBehaviour
         }
         //cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.Cameras.Find((cam) => cam.name == "CameraCanvas"));
         cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.cameraCanvas);
-    }
-    private void Start()
-    {
-        //if (GameManager.Instance.sceneType == SceneType.Lobby)
-        //{
-        //    GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
-        //}
     }
     private void OnEnable()
     {

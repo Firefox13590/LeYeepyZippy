@@ -18,12 +18,15 @@ public class PreviewCamera : MonoBehaviour
 
     private void Awake()
     {
+        if (CompareTag("Untagged")) tag = "MinigameBehaviour";
+
         if (target == null) target = gameObject;
         cam = target.GetComponent<Camera>();
         anim = target.GetComponent<Animator>();
-        Debug.Log(target);
-        Debug.Log(anim);
-        Debug.Log(cam);
+        //Debug.Log(target);
+        //Debug.Log(anim);
+        //Debug.Log(cam);
+
         if (anim == null)
         {
             Debug.Log("Animator absent");
@@ -66,8 +69,8 @@ public class PreviewCamera : MonoBehaviour
 
     public void EndPreview()
     {
-        Debug.Log(anim);
-        Debug.Log(cam);
+        //Debug.Log(anim);
+        //Debug.Log(cam);
         foreach (var item in objectsToActivate)
         {
             item.SetActive(true);
@@ -83,7 +86,7 @@ public class PreviewCamera : MonoBehaviour
 
         OnPreviewCameraEnded?.Invoke();
         if (destroyObject)
-            Destroy(target.gameObject);
+            Destroy(target);
         else
             enabled = false;
     }

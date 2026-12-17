@@ -19,11 +19,6 @@ public class ChargementMIniJeux : MonoBehaviour
         Debug.Log(XRController.rightHand);
     }
 
-    public void LoadDuel()
-    {
-        //SceneManager.LoadScene((int)SceneType.Duel);
-    }
-
     public void LoadMario()
     {
         SceneManager.LoadScene((int)SceneType.MarioParty);

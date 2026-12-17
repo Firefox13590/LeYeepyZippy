@@ -8,26 +8,18 @@ namespace Data
         None = -1,
 
         /// <summary>
-        /// Menu, accueil.
-        /// </summary>
-        //Menu,
-        /// <summary>
         /// Lobby, salle d'attente, accueil gameshow.
         /// </summary>
         Lobby,
 
         /// <summary>
-        /// Plateformes qui tombent comme mini-jeux champignon de Mario Party.
-        /// </summary>
-        MarioParty,
-        /// <summary>
-        /// Duel style cowboy.
-        /// </summary>
-        //Duel,
-        /// <summary>
         /// Trouver le trou sur la plateforme.
         /// </summary>
         Crusher,
+        /// <summary>
+        /// Plateformes qui tombent comme mini-jeux champignon de Mario Party.
+        /// </summary>
+        MarioParty,
         /// <summary>
         /// Ça passe ou ça casse.
         /// </summary>

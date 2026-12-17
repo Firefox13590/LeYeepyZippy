@@ -109,11 +109,11 @@ public class GameManager : MonoBehaviour
         MinigameBehaviours = GameObject.FindGameObjectsWithTag("MinigameBehaviour").ToList();
         foreach (var item in Players)
         {
-            Debug.Log(item, item);
+            //Debug.Log(item, item);
             item.GetComponent<PlayerInput>().camera.GetUniversalAdditionalCameraData().cameraStack.Add(cameraCanvas);
         }
-        Debug.Log(PlayerCount);
-        foreach (var item in Cameras) Debug.Log(item, item);
+        //Debug.Log(PlayerCount);
+        //foreach (var item in Cameras) Debug.Log(item, item);
         //Debug.Log(cameraCanvas);
         foreach (var item in MinigameBehaviours)
         {
@@ -220,6 +220,7 @@ public class GameManager : MonoBehaviour
     }
     public void MinigameEnd()
     {
+        Debug.Log("MinigameEnd");
         OnMinigameEnd?.Invoke();
         Invoke(nameof(ChangeScene), 5);
     }

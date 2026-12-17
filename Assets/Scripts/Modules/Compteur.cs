@@ -22,7 +22,7 @@ public class Compteur : MonoBehaviour
 
     private void Awake()
     {
-        tag = "MinigameBehaviour";
+        if (CompareTag("Untagged")) tag = "MinigameBehaviour";
         valeur = depart;
         text = GetComponent<TextMeshProUGUI>();
     }

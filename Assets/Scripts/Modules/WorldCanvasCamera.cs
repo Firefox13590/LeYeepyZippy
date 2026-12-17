@@ -5,6 +5,10 @@ public class WorldCanvasCamera : MonoBehaviour
 {
     public Canvas canvas;
 
+    private void Awake()
+    {
+        if (CompareTag("Untagged")) tag = "MinigameBehaviour";
+    }
     private void Start()
     {
         Reassign();
@@ -36,7 +40,9 @@ public class WorldCanvasCamera : MonoBehaviour
         if (playerInput.currentControlScheme == "Keyboard&Mouse")
         {
             Debug.Log("PC player");
-            canvas.worldCamera = playerInput.camera;
+            Debug.Log(canvas.worldCamera, canvas.worldCamera);
+            if (canvas.worldCamera == null) canvas.worldCamera = playerInput.camera;
+            Debug.Log(canvas.worldCamera, canvas.worldCamera);
         }
     }
 }
