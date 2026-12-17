@@ -198,11 +198,11 @@ public class GameManager : MonoBehaviour
         Debug.Log($"{playerInput} has left");
     }
 
-    void ChangeScene(int scene)
+    public void ChangeScene(int scene)
     {
         SceneManager.LoadScene(scene);
     }
-    void ChangeScene()
+    public void ChangeScene()
     {
         SceneManager.LoadScene(0);
     }
