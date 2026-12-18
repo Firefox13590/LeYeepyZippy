@@ -193,6 +193,14 @@ public class PlayerControls : MonoBehaviour
             }
         }
     }
-    void OnMinigameStart() => canMove = true;
-    void OnMinigameEnd() => canMove = isDead = false;
+    void OnMinigameStart()
+    {
+        canMove = true;
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
+    }
+    void OnMinigameEnd()
+    {
+        canMove = isDead = false;
+        rb.constraints = RigidbodyConstraints.FreezeAll;
+    }
 }
