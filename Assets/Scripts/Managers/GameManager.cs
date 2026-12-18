@@ -165,8 +165,8 @@ public class GameManager : MonoBehaviour
                 Debug.Log(device.layout);
                 //Debug.Log(device.deviceId);
 
-                //if (device.displayName == "OpenXR HMD" && Participants.Count == 0)
-                if (device.displayName == "OpenXR HMD")
+                if (device.displayName == "OpenXR HMD" && Participants.Count == 0)
+                //if (device.displayName == "OpenXR HMD")
                 {
                     //PlayerInputManager.instance.JoinPlayer(controlScheme: "XR");
                     PlayerInputManager.instance.JoinPlayer(pairWithDevice: device);
@@ -231,7 +231,7 @@ public class GameManager : MonoBehaviour
     public void MinigameStart()
     {
         Debug.Log("MinigameStart");
-        if (PlayerInputManager.instance.playerCount == 0) PlayerInputManager.instance.JoinPlayer(controlScheme: "Keyboard&Mouse");
+        if (Host == null) PlayerInputManager.instance.JoinPlayer(controlScheme: "Keyboard&Mouse");
         PlayerInputManager.instance.EnableJoining();
 
         OnMinigameStart?.Invoke();
