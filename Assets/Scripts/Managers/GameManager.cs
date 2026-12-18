@@ -252,7 +252,10 @@ public class GameManager : MonoBehaviour
                 GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnHost);
             }
             else
+            {
                 GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnPlayers);
+                host.GetComponent<PlayerInput>().camera.stereoTargetEye = StereoTargetEyeMask.None;
+            }
         }
     }
 
