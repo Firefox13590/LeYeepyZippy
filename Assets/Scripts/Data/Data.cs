@@ -30,7 +30,7 @@ namespace Data
     public enum Interaction
     {
         None = 0,
-        BoutonPlateforme
+        Bouton
     }
 
     public class Question

@@ -73,14 +73,12 @@ public class MarioParty : MonoBehaviour
     private void OnEnable()
     {
         InteractionObject.OnInteract += UpdateTargetPlateform;
-        GameManager.OnMinigameEnd += () => isUp = isGoingUp = isDown = isGoingDown = false;
-        PlayerControls.OnPlayerDeath += AddSpectator;
+        GameManager.OnMinigameEnd += OnMinigameEnd;
     }
     private void OnDisable()
     {
         InteractionObject.OnInteract -= UpdateTargetPlateform;
-        GameManager.OnMinigameEnd -= () => isUp = isGoingUp = isDown = isGoingDown = false;
-        PlayerControls.OnPlayerDeath -= AddSpectator;
+        GameManager.OnMinigameEnd -= OnMinigameEnd;
     }
     // Update is called once per frame
     void Update()
@@ -173,9 +171,10 @@ public class MarioParty : MonoBehaviour
 
 
 
-    void UpdateTargetPlateform(Interaction interaction)
+    void UpdateTargetPlateform(Interaction interaction, GameObject btn)
     {
-        if (interaction == Interaction.BoutonPlateforme && canUpdateTargetPlatform)
+        boutonHighlight = btn;
+        if (interaction == Interaction.Bouton && canUpdateTargetPlatform)
         {
             targetPlateform = Array.IndexOf(boutonsSelectionPlateformes, boutonHighlight);
             boutonsSelectionPlateformes[targetPlateform].GetComponent<Animator>().SetTrigger("PlayAnimation");
@@ -185,7 +184,6 @@ public class MarioParty : MonoBehaviour
 
         }
     }
-
     void UpdateBordureCouleur()
     {
         for (int i = 0; i < bordureCouleur.transform.childCount; i++)
@@ -195,10 +193,5 @@ public class MarioParty : MonoBehaviour
                 Color.white;
         }
     }
-
-    void AddSpectator(GameObject _)
-    {
-        //GeneralSpawner.Instance.SpawnObject(0, false, false, false, true);
-        //GameManager.Instance.SwitchPlayer(_);
-    }
+    void OnMinigameEnd() => isUp = isGoingUp = isDown = isGoingDown = false;
 }

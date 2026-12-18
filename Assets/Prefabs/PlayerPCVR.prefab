@@ -141,7 +141,7 @@ MonoBehaviour:
   rotSpeed: 0.1
   interactRange: 3
   debugMode: 0
-  canMove: 1
+  canMove: 0
   playerIndex: 0
 --- !u!54 &5957578646977846628
 Rigidbody:

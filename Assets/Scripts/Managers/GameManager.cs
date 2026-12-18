@@ -17,10 +17,10 @@ public class GameManager : MonoBehaviour
 
     [ReadOnly] public SceneType sceneType;
     public List<GameObject> Players { get; private set; }
-    public int PlayerCount => Players.Count;
+    public GameObject host;
     public List<Camera> Cameras { get; private set; }
     public List<GameObject> MinigameBehaviours { get; private set; }
-    public Camera cameraCanvas;
+    [HideInInspector] public Camera cameraOverlay;
 
     bool
         minigameStarted = false,
@@ -105,12 +105,13 @@ public class GameManager : MonoBehaviour
 
         Players = GameObject.FindGameObjectsWithTag("Player").ToList();
         Cameras = FindObjectsByType<Camera>().ToList();
-        cameraCanvas = Cameras.Find((cam) => cam.name == "CameraCanvas");
+        //cameraCanvas = Cameras.Find((cam) => cam.name == "CameraCanvas");
+        cameraOverlay = Cameras.Find((cam) => cam.GetUniversalAdditionalCameraData().renderType == CameraRenderType.Overlay);
         MinigameBehaviours = GameObject.FindGameObjectsWithTag("MinigameBehaviour").ToList();
         foreach (var item in Players)
         {
             //Debug.Log(item, item);
-            item.GetComponent<PlayerInput>().camera.GetUniversalAdditionalCameraData().cameraStack.Add(cameraCanvas);
+            item.GetComponent<PlayerInput>().camera.GetUniversalAdditionalCameraData().cameraStack.Add(cameraOverlay);
         }
         //Debug.Log(PlayerCount);
         //foreach (var item in Cameras) Debug.Log(item, item);
@@ -123,8 +124,8 @@ public class GameManager : MonoBehaviour
 
         DefaultPlacePlayers();
         Invoke(nameof(AllowKeyInputs), 1f);
-        if (!new SceneType[] { SceneType.Lobby }.Contains(sceneType))
-            MinigameStart();
+        //if (!new SceneType[] { SceneType.Lobby }.Contains(sceneType))
+        //    MinigameStart();
     }
 
     void OnSceneChange(Scene scene, LoadSceneMode _ = 0)
@@ -232,7 +233,10 @@ public class GameManager : MonoBehaviour
         foreach (var player in players)
         {
             if (player.GetComponent<PlayerInput>().currentControlScheme == "Keyboard&Mouse")
+            {
+                host = player;
                 GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnHost);
+            }
             else
                 GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnPlayers);
         }

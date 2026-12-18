@@ -26,7 +26,7 @@ public class WorldCanvasCamera : MonoBehaviour
     void Reassign()
     {
         Debug.Log("Reassign");
-        for (int i = 0; i < GameManager.Instance.PlayerCount; i++)
+        for (int i = 0; i < GameManager.Instance.Players.Count; i++)
         {
             OnPlayerJoined(GameManager.Instance.Players[i].GetComponent<PlayerInput>());
         }

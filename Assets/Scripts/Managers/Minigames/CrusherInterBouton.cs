@@ -1,57 +1,51 @@
+using Data;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class MovementBlock : MonoBehaviour
+public class CrusherInterBouton : MonoBehaviour
 {
+    public Transform
+        piques,
+        bouton;
+    public float
+        vitesseY = 1f,
+        distanceMax = 120.5f,
+        YInitial;
 
-
-
-    public Transform piques;
-    public Transform bouton;
-
-
-
-    public float vitesseY = 1f;
-    public float distanceMax = 120.5f;
-
-    private bool btnAppuye;
-
-    private float YInitial;
+    private bool btnAppuye = false;
+    GameObject hote;
 
 
 
     void Start()
     {
         YInitial = piques.position.y;
+        hote = GameManager.Instance.host;
     }
-
+    private void OnEnable()
+    {
+        InteractionObject.OnInteract += CommenceDescente;
+        GameManager.OnMinigameEnd += OnMinigameEnd;
+    }
+    private void OnDisable()
+    {
+        InteractionObject.OnInteract -= CommenceDescente;
+        GameManager.OnMinigameEnd -= OnMinigameEnd;
+    }
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Physics.Raycast(
+            hote.GetComponent<PlayerInput>().camera.transform.position,
+            hote.GetComponent<PlayerInput>().camera.transform.forward,
+            out RaycastHit hit,
+            hote.GetComponent<PlayerControls>().interactRange))
         {
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
-            if (Physics.Raycast(ray, out RaycastHit hit))
-            {
-                if (hit.transform == bouton || hit.transform.IsChildOf(bouton))
-                {
-
-                    btnAppuye = true;
-                }
-
-
-            }
-
+            if (hit.collider.transform == bouton) bouton.gameObject.layer = 10;
+            else bouton.gameObject.layer = 0;
         }
-
-        if (Input.GetMouseButtonUp(0))
-        {
-            btnAppuye = false;
-        }
-
-        if (btnAppuye == true)
+        if (btnAppuye)
         {
             Vector3 positionPiques = piques.position;
-
             float plusBasY = YInitial - distanceMax;
 
             positionPiques.y = Mathf.Max(
@@ -59,9 +53,26 @@ public class MovementBlock : MonoBehaviour
                 positionPiques.y - vitesseY * Time.deltaTime
             );
 
-
-
             piques.position = positionPiques;
+
+            if (piques.position.y == plusBasY)
+            {
+                btnAppuye = false;
+                GameManager.Instance.MinigameEnd();
+            }
         }
+    }
+
+
+
+    void CommenceDescente(Interaction interaction, GameObject btn)
+    {
+        btnAppuye = true;
+        GetComponent<Crusher>().AllowWatchPosUpdate();
+    }
+    void OnMinigameEnd()
+    {
+        btnAppuye = false;
+        Destroy(bouton.gameObject);
     }
 }

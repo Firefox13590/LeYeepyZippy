@@ -3373,7 +3373,7 @@ GameObject:
   - component: {fileID: 1059017237}
   m_Layer: 0
   m_Name: PreviewCamera
-  m_TagString: MinigameBehaviour
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3394,6 +3394,7 @@ MonoBehaviour:
   objectsToActivate: []
   objectsToDeactivate: []
   destroyObject: 0
+  fireManually: 0
 --- !u!4 &1059017238
 Transform:
   m_ObjectHideFlags: 0
@@ -4124,7 +4125,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   sceneType: 0
-  cameraCanvas: {fileID: 0}
+  host: {fileID: 0}
+  cameraOverlay: {fileID: 0}
 --- !u!4 &1296284948
 Transform:
   m_ObjectHideFlags: 0

@@ -18,7 +18,7 @@ public class PlayerControls : MonoBehaviour
 
     [Header("Visualisation des variables")]
     [SerializeField, ReadOnly]
-    bool canMove = true;
+    bool canMove = false;
     [SerializeField, ReadOnly]
     int playerIndex;
 
@@ -73,17 +73,17 @@ public class PlayerControls : MonoBehaviour
             }
         }
         //cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.Cameras.Find((cam) => cam.name == "CameraCanvas"));
-        cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.cameraCanvas);
+        cam.GetUniversalAdditionalCameraData().cameraStack.Add(GameManager.Instance.cameraOverlay);
     }
     private void OnEnable()
     {
-        GameManager.OnMinigameStart += () => canMove = true;
-        GameManager.OnMinigameEnd += () => canMove = false;
+        GameManager.OnMinigameStart += OnMinigameStart;
+        GameManager.OnMinigameEnd += OnMinigameEnd;
     }
     private void OnDisable()
     {
-        GameManager.OnMinigameStart -= () => canMove = true;
-        GameManager.OnMinigameEnd -= () => canMove = false;
+        GameManager.OnMinigameStart -= OnMinigameStart;
+        GameManager.OnMinigameEnd -= OnMinigameEnd;
     }
     // Update is called once per frame
     void Update()
@@ -125,10 +125,16 @@ public class PlayerControls : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Death"))
+        if (collision.gameObject.CompareTag("Death") ||
+            collision.gameObject.name == "VictoireCrusher")
         {
-            if (!isDead) OnPlayerDeath?.Invoke(gameObject);
-            isDead = true;
+            Death();
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.name == "Piques")
+        {
             Death();
         }
     }
@@ -137,33 +143,48 @@ public class PlayerControls : MonoBehaviour
 
     void Death()
     {
-        //Destroy(gameObject);
-        GeneralSpawner.Instance.SpawnObject(1, transform.position + new Vector3(0, 3));
-        GeneralSpawner.Instance.PlaceObject(gameObject, -1, true);
+        if (!isDead) OnPlayerDeath?.Invoke(gameObject);
+        isDead = true;
+        if (GameManager.Instance.sceneType == SceneType.MarioParty)
+        {
+            GeneralSpawner.Instance.SpawnObject(1, transform.position + new Vector3(0, 3));
+            GeneralSpawner.Instance.PlaceObject(gameObject, -1, true);
+        }
+        else if (GameManager.Instance.sceneType == SceneType.Crusher)
+        {
+            GeneralSpawner.Instance.PlaceObject(gameObject, GeneralSpawner.Instance.spawnHost);
+            GameManager.Instance.MinigameEnd();
+        }
     }
     void InteractionHandler()
     {
-        switch (GameManager.Instance.sceneType)
-        {
-            case SceneType.MarioParty:
-                if (isHost) MarioParty.Instance.boutonHighlight = null;
-                break;
-        }
+        if (GameManager.Instance.sceneType == SceneType.MarioParty && isHost) MarioParty.Instance.boutonHighlight = null;
+        //switch (GameManager.Instance.sceneType)
+        //{
+        //    case SceneType.MarioParty:
+        //        if (isHost) MarioParty.Instance.boutonHighlight = null;
+        //        break;
+        //}
 
         if (Physics.Raycast(cam.transform.position, cam.transform.forward, out hit, interactRange))
         {
             //Debug.Log(hit.collider.gameObject, hit.collider.gameObject);
             if (hit.collider.TryGetComponent(out InteractionObject interObj))
             {
-                //Debug.Log(hit.collider.gameObject, hit.collider.gameObject);
-                if (interObj.interaction == Interaction.BoutonPlateforme)
+                ////Debug.Log(hit.collider.gameObject, hit.collider.gameObject);
+                if (interObj.interaction == Interaction.Bouton)
                 {
-                    MarioParty.Instance.boutonHighlight = hit.collider.gameObject;
-                    //Debug.Log(MarioParty.Instance.boutonHighlight, this);
+                    if (GameManager.Instance.sceneType == SceneType.MarioParty && isHost)
+                    {
+                        MarioParty.Instance.boutonHighlight = hit.collider.gameObject;
+                        //Debug.Log(MarioParty.Instance.boutonHighlight, this);
+                    }
                 }
 
                 if (interactInput > .1f) interObj.Interact();
             }
         }
     }
+    void OnMinigameStart() => canMove = true;
+    void OnMinigameEnd() => canMove = isDead = false;
 }
