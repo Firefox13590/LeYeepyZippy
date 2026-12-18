@@ -197,6 +197,7 @@ public class PlayerControls : MonoBehaviour
     {
         canMove = true;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
+        rb.linearVelocity = Vector3.zero;
     }
     void OnMinigameEnd()
     {
