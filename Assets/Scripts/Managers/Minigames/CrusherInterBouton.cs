@@ -43,18 +43,19 @@ public class MovementBlock : MonoBehaviour
 
         }
 
-        if (Input.GetMouseButtonUp(0)){
+        if (Input.GetMouseButtonUp(0))
+        {
             btnAppuye = false;
         }
 
-        if (btnAppuye == true){
+        if (btnAppuye == true)
+        {
             Vector3 positionPiques = piques.position;
 
             float plusBasY = YInitial - distanceMax;
 
             positionPiques.y = Mathf.Max(
                 plusBasY,
-
                 positionPiques.y - vitesseY * Time.deltaTime
             );
 

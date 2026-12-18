@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 
-public class TutoCrusher : MonoBehaviour {
+public class TutoCrusher : MonoBehaviour
+{
 
     public GameObject pcCanvas;
     public GameObject vrCanvas;
@@ -35,7 +36,7 @@ public class TutoCrusher : MonoBehaviour {
 
         Image tutoSpriteVR = imageVR.AddComponent<Image>();
 
-        
+
 
         for (int i = 0; i < images.Length; i++)
         {
@@ -48,7 +49,7 @@ public class TutoCrusher : MonoBehaviour {
         }
         Destroy(imagePC);
 
-        
+
         Destroy(imageVR);
     }
 }

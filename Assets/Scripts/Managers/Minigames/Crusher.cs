@@ -8,6 +8,7 @@ public class Crusher : MonoBehaviour
     public GameObject Map3;
     public GameObject Map4;
     public GameObject Map5;
+    public GameObject[] maps = new GameObject[5];
 
     // Pour que la watchtower soit dépendente émotionnellemment au joueur telle une romance toxique
     public Transform joueur;
@@ -20,11 +21,6 @@ public class Crusher : MonoBehaviour
     public GameObject victoireCrusher2;
     public GameObject victoireCrusher3;
     public GameObject victoireCrusher4;
-
-
-    //Welp c'est assez self explanatory
-    public GameManager gameManager;
-
 
     void Start()
     {
@@ -103,7 +99,8 @@ public class Crusher : MonoBehaviour
 
 
 
-        if (joueur.position.y <= 99f && victoireCrusher1.activeSelf == false){
+        if (joueur.position.y <= 99f && victoireCrusher1.activeSelf == false)
+        {
             victoireCrusher1.SetActive(true);
             sonVictoire.Play();
 
@@ -111,14 +108,16 @@ public class Crusher : MonoBehaviour
 
 
 
-        if (joueur.position.y <= 74f && victoireCrusher2.activeSelf == false){
+        if (joueur.position.y <= 74f && victoireCrusher2.activeSelf == false)
+        {
             victoireCrusher2.SetActive(true);
             sonVictoire.Play();
 
         }
 
 
-        if (joueur.position.y <= 49f && victoireCrusher3.activeSelf == false){
+        if (joueur.position.y <= 49f && victoireCrusher3.activeSelf == false)
+        {
             victoireCrusher3.SetActive(true);
             sonVictoire.Play();
 
@@ -141,7 +140,7 @@ public class Crusher : MonoBehaviour
         if (other.CompareTag("VictoireCrusher") || other.gameObject.name == "Pique")
         {
             //THIS IS THE ENNDD PLS PLSPL PSLS PLSPLSPLS WORK
-            gameManager.MinigameEnd();
+            GameManager.Instance.MinigameEnd();
 
 
         }

@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PreviewCamera : MonoBehaviour
 {
@@ -11,7 +10,10 @@ public class PreviewCamera : MonoBehaviour
     GameObject[]
         objectsToActivate,
         objectsToDeactivate;
-    [SerializeField] bool destroyObject = false;
+    [SerializeField]
+    bool
+        destroyObject = false,
+        fireManually = false;
 
     Animator anim;
     Camera cam;
@@ -27,43 +29,12 @@ public class PreviewCamera : MonoBehaviour
         //Debug.Log(anim);
         //Debug.Log(cam);
 
-        if (anim == null)
+        if (anim == null && !fireManually)
         {
-            Debug.Log("Animator absent");
-            //OnPreviewCameraEnded?.Invoke();
-            //enabled = false;
+            //Debug.Log("Animator absent");
             EndPreview();
         }
     }
-    // Update is called once per frame
-    //void Update()
-    //{
-    //    //Debug.Log(anim.GetCurrentAnimatorStateInfo(0).normalizedTime);
-    //    if (anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1)
-    //    {
-    //        foreach (var item in objectsToActivate)
-    //        {
-    //            item.SetActive(true);
-    //        }
-    //        foreach (var item in objectsToDeactivate)
-    //        {
-    //            item.SetActive(false);
-    //        }
-
-    //        GameManager.Instance.MinigameStart();
-
-    //        if (destroyObject)
-    //            Destroy(target.gameObject);
-    //        else
-    //        {
-    //            //GetComponent<Camera>().enabled = false;
-    //            anim.enabled = false;
-    //            Debug.Log(PlayerInputManager.instance.playerCount);
-    //        }
-    //        //OnPreviewCameraEnded?.Invoke();
-    //        EndPreview();
-    //    }
-    //}
 
 
 
