@@ -157,9 +157,12 @@ public class GameManager : MonoBehaviour
         {
             case InputDeviceChange.Added:
             case InputDeviceChange.Reconnected:
-                Debug.Log($"Device connected: {device.displayName}");
-                Debug.Log(device.deviceId);
+                Debug.Log($"Device connected: {device}");
+                Debug.Log(device.name);
+                Debug.Log(device.displayName);
+                Debug.Log(device.shortDisplayName);
                 Debug.Log(device.layout);
+                //Debug.Log(device.deviceId);
                 break;
             case InputDeviceChange.Disconnected:
                 Debug.Log($"Device disconnected: {device.displayName}");
