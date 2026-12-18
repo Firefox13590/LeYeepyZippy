@@ -7,7 +7,6 @@ using System.Linq;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
-using Unity.VisualScripting;
 using UnityEngine.Rendering.Universal;
 
 public class GameManager : MonoBehaviour
@@ -15,11 +14,14 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
     public static Action OnMinigameStart, OnMinigameEnd;
 
-    [ReadOnly] public SceneType sceneType;
+    public GameObject playerPrefab;
     public List<GameObject> Players { get; private set; }
-    public GameObject host;
+    public GameObject Host { get; private set; }
+    public List<GameObject> Participants { get; private set; }
     public List<Camera> Cameras { get; private set; }
     public List<GameObject> MinigameBehaviours { get; private set; }
+
+    [ReadOnly] public SceneType sceneType;
     [HideInInspector] public Camera cameraOverlay;
 
     bool
@@ -47,7 +49,6 @@ public class GameManager : MonoBehaviour
         PlayerInputManager.instance.onPlayerJoined += OnPlayerJoined;
         PlayerInputManager.instance.onPlayerLeft += OnPlayerLeft;
         PreviewCamera.OnPreviewCameraEnded += MinigameStart;
-
     }
     private void OnDisable()
     {
@@ -163,9 +164,14 @@ public class GameManager : MonoBehaviour
                 Debug.Log(device.shortDisplayName);
                 Debug.Log(device.layout);
                 //Debug.Log(device.deviceId);
+
+                if (device.displayName == "OpenXR HMD" && Participants.Count == 0)
+                {
+                    PlayerInputManager.instance.JoinPlayer(controlScheme: "XR");
+                }
                 break;
             case InputDeviceChange.Disconnected:
-                Debug.Log($"Device disconnected: {device.displayName}");
+                Debug.Log($"Device disconnected: {device}");
                 break;
         }
     }
@@ -248,13 +254,14 @@ public class GameManager : MonoBehaviour
         {
             if (player.GetComponent<PlayerInput>().currentControlScheme == "Keyboard&Mouse")
             {
-                host = player;
+                Host = player;
                 GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnHost);
             }
             else
             {
                 GeneralSpawner.Instance.PlaceObject(player, GeneralSpawner.Instance.spawnPlayers);
-                host.GetComponent<PlayerInput>().camera.stereoTargetEye = StereoTargetEyeMask.None;
+                Participants.Add(player);
+                Host.GetComponent<PlayerInput>().camera.stereoTargetEye = StereoTargetEyeMask.None;
             }
         }
     }

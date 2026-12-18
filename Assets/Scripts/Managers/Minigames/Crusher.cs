@@ -169,7 +169,7 @@ public class Crusher : MonoBehaviour
     public void AllowWatchPosUpdate()
     {
         canUpdateWatchPos = true;
-        GeneralSpawner.Instance.PlaceObject(GameManager.Instance.host, GeneralSpawner.Instance.spawnHost);
+        GeneralSpawner.Instance.PlaceObject(GameManager.Instance.Host, GeneralSpawner.Instance.spawnHost);
     }
     void DisAllowWatchPosUpdate() => canUpdateWatchPos = false;
 }

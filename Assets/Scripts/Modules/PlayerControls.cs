@@ -116,7 +116,11 @@ public class PlayerControls : MonoBehaviour
                 cam.transform.localRotation.w);
         }
 
-        if (Vector3.Distance(Vector3.zero, gameObject.transform.position) > 1000) GeneralSpawner.Instance.PlaceObject(gameObject, -1, true);
+        if (Vector3.Distance(Vector3.zero, gameObject.transform.position) > 1000)
+        {
+            GeneralSpawner.Instance.PlaceObject(gameObject, -1, true);
+            rb.linearVelocity = Vector3.zero;
+        }
 
         InteractionHandler();
     }

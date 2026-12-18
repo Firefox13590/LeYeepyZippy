@@ -20,7 +20,7 @@ public class CrusherInterBouton : MonoBehaviour
     void Start()
     {
         YInitial = piques.position.y;
-        hote = GameManager.Instance.host;
+        hote = GameManager.Instance.Host;
     }
     private void OnEnable()
     {
