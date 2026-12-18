@@ -7342,10 +7342,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerInputManager
       objectReference: {fileID: 0}
-    - target: {fileID: 1599753555665711439, guid: c77747eb5e719074984c14ece7f4c3f2, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4889521359708899177, guid: c77747eb5e719074984c14ece7f4c3f2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

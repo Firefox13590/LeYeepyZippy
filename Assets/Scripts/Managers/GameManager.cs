@@ -165,10 +165,10 @@ public class GameManager : MonoBehaviour
                 Debug.Log(device.layout);
                 //Debug.Log(device.deviceId);
 
-                if (device.displayName == "OpenXR HMD")
-                {
-                    PlayerInputManager.instance.JoinPlayer(pairWithDevice: device);
-                }
+                //if (device.displayName == "OpenXR HMD")
+                //{
+                //    PlayerInputManager.instance.JoinPlayer(pairWithDevice: device);
+                //}
                 break;
             case InputDeviceChange.Disconnected:
                 Debug.Log($"Device disconnected: {device}");
