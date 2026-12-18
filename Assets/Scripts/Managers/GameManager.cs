@@ -165,9 +165,9 @@ public class GameManager : MonoBehaviour
                 Debug.Log(device.layout);
                 //Debug.Log(device.deviceId);
 
-                if (device.displayName == "OpenXR HMD" && Participants.Count == 0)
-                //if (device.displayName == "OpenXR HMD")
-                {
+                //if (device.displayName == "OpenXR HMD" && Participants.Count == 0)
+                if (device.displayName == "OpenXR HMD")
+                    {
                     //PlayerInputManager.instance.JoinPlayer(controlScheme: "XR");
                     PlayerInputManager.instance.JoinPlayer(pairWithDevice: device);
                 }
