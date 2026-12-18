@@ -85,6 +85,10 @@ public class PlayerControls : MonoBehaviour
         GameManager.OnMinigameStart -= OnMinigameStart;
         GameManager.OnMinigameEnd -= OnMinigameEnd;
     }
+    private void Start()
+    {
+        Debug.Log("currentControlScheme: " + pi.currentControlScheme);
+    }
     // Update is called once per frame
     void Update()
     {

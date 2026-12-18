@@ -57,6 +57,17 @@ public class GameManager : MonoBehaviour
         PlayerInputManager.instance.onPlayerLeft -= OnPlayerLeft;
         PreviewCamera.OnPreviewCameraEnded -= MinigameStart;
     }
+    private void Start()
+    {
+        Debug.Log("devices: ");
+        foreach (var item in InputSystem.devices)
+        {
+            Debug.Log(item);
+            Debug.Log(item.name);
+            Debug.Log(item.displayName);
+            Debug.Log(item.shortDisplayName);
+        }
+    }
     private void Update()
     {
         if (allowDebugKeys && Keyboard.current != null && Keyboard.current.ctrlKey.isPressed)
